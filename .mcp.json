@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "memtune": {
+    "ctune": {
       "command": "python3",
-      "args": ["-I", "/home/user/Developer/memtune/memtune/mcp_server.py"]
+      "args": ["-I", "/home/user/Developer/ctune/ctune/mcp_server.py"]
     }
   }
 }
