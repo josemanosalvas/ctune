@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline tests for am4_bios_memcfg.py (the 2026-10-24 APOB / SPD / Easy* / NVS additions). No root needed.
+"""Offline tests for am4_bios_memcfg.py (the APOB / SPD / Easy* / NVS sections). No root needed.
 
 Usage: python3 -I test_am4_bios_memcfg.py OUTDIR [--work DIR] [--sibling-tables DIR]
 
@@ -13,7 +13,10 @@ Everything is synthetic, built from the documented layouts:
   * An AOD SSDT (OperationRegion + Field AML, ACPI 6.5 sec. 20.2) and an AODT buffer with DSPD SPD copies.
   * EDK2 DXE pool headers/tails (MdeModulePkg/Core/Dxe/Mem/Pool.c) in front of the Easy* buffers and the AODT.
   * A sparse 'physical memory' image (--devmem), a fake /sys/firmware/memmap and the snapshot's real efivars.
-The MR / SPD values are invented test vectors, not this PC's settings.
+The MR / SPD values and serials are invented test vectors, not a real machine's settings.
+The offline run needs a ctune snapshot for its pm_table and efivars (CTUNE_SNAPSHOT=data/snapshots/<name>). The
+byte-identity check of the first three sections also needs a copy of am4_bios_memcfg.py from before the further
+sections (CTUNE_MEMCFG_BEFORE=FILE); without it that check is skipped.
 """
 import argparse, contextlib, hashlib, importlib.util, io, json, os, random, shutil, struct, subprocess, sys, time
 
@@ -21,7 +24,7 @@ sys.dont_write_bytecode = True  # no __pycache__ next to the scripts / the refer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPT = os.path.join(os.path.dirname(HERE), "am4_bios_memcfg.py")
-SNAP = os.path.join(os.path.dirname(HERE), "snapshots", "20261024-181828_F16b")
+SNAP = os.environ.get("CTUNE_SNAPSHOT", "")
 spec = importlib.util.spec_from_file_location("bm", SCRIPT)
 bm = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bm)
@@ -572,13 +575,14 @@ def main():
     efiv = os.path.join(SNAP, "raw", "efivars")
 
     # 1. offline: the first three sections must be byte-identical to the script before the additions
-    old = os.path.join(SNAP, "decoded", "taskc_test", "am4_bios_memcfg.before_taskC.py")
+    old = os.environ.get("CTUNE_MEMCFG_BEFORE")
     off_args = ["--ssdt", ssdt, "--region-file", region_file, "--apob-file", apob_file, "--pm-table", pmt]
     p_new, _ = run(off_args)
-    p_old = subprocess.run([sys.executable, "-I", old] + off_args, capture_output=True, text=True, timeout=60)
-    head = p_new.stdout.split("== APOB entries")[0]
-    check("offline: original sections byte-identical to the pre-change script", head == p_old.stdout and p_new.returncode == 0,
-          f"old {len(p_old.stdout)} new-head {len(head)}")
+    if old:
+        p_old = subprocess.run([sys.executable, "-I", old] + off_args, capture_output=True, text=True, timeout=60)
+        head = p_new.stdout.split("== APOB entries")[0]
+        check("offline: original sections byte-identical to the pre-change script",
+              head == p_old.stdout and p_new.returncode == 0, f"old {len(p_old.stdout)} new-head {len(head)}")
     open(os.path.join(a.outdir, "offline_run.txt"), "w").write(p_new.stdout + p_new.stderr)
     for s in ("Blk0 channel A P0: MEMCLK 1867 MHz (DDR4-3734), active", "MR0 2024: CL 14, WR 26 / RTP 13",
               "MR3 0008: 1/4 rate (gear-down on)", "MR6 101C: VrefDQ 78.20% of VDDQ (range 1, code 0x1C) = 1204 mV",
