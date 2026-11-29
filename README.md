@@ -89,7 +89,7 @@ A Ryzen 7 5800X3D on a Gigabyte B550 AORUS PRO with 4 × 8 GB of Samsung B-die a
 
 ## Getting started
 
-The `ctune` command needs Python 3 and nothing from PyPI. Only the MCP server has a dependency, the official MCP Python SDK, and it gets its own virtual environment. ctune also needs the `ryzen_smu` kernel module, the NVIDIA proprietary driver, podman and polkit. TestMem5 runs through umu-run with xdotool, and Quake II RTX runs inside gamescope. Bazzite ships all three.
+The `ctune` command needs Python 3.11 or later. Its one optional package, Pillow (`requirements.txt`), lets it stop TestMem5 at the first red cell in its window; without it ctune stops on TM5's log alone. The MCP server needs the official MCP Python SDK, which gets its own virtual environment. ctune also needs the `ryzen_smu` kernel module, the NVIDIA proprietary driver, podman and polkit. TestMem5 runs through umu-run with xdotool, and Quake II RTX runs inside gamescope. Bazzite ships all three.
 
 ```bash
 git clone https://github.com/josemanosalvas/ctune && cd ctune
@@ -191,7 +191,7 @@ Other boards need their own decoder keys for the BIOS menus. ctune detects Zen 4
 - `ctune/mcp_server.py`: the MCP server, on the official MCP Python SDK. `bin/ctune-mcp` starts it.
 - `.claude/`: the skills and the campaign frame
 - `docs/`: [design notes](docs/design.md) and [research notes](docs/research/) with their sources
-- `tests/`: offline tests, `python3 -B -m unittest discover -s tests`. The MCP server's tests need its SDK: `tools/mcp-venv/bin/python -B -m unittest discover -s tests -p "test_mcp*.py"`.
+- `tests/`: offline tests, run by CI on Python 3.11 to 3.13. In a virtual environment: `pip install --require-hashes -r requirements.txt -r requirements-mcp.txt`, then `python -B -m unittest discover -s tests`. Without the MCP SDK its tests skip.
 - `data/` (ignored, or `$CTUNE_DATA`): snapshots, the journal and `this-machine.md`
 
 `python3 docs/figures/build.py` redraws the figures on this page, and `python3 docs/brand/build.py` the logo.
