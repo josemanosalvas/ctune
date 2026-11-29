@@ -101,10 +101,15 @@ class MemCollector(unittest.TestCase):
 
     def test_the_api_runs_the_snapshot_as_the_user_once_the_collector_is_installed(self):
         from ctune.mem import api
-        with mock.patch.object(api.os.path, "isfile", return_value=True), \
+
+        class Stop(Exception):
+            pass
+        # the platform comes from /proc/cpuinfo: pin it, or any other CPU raises before the snapshot runs
+        with mock.patch.object(api, "_platform_dir", return_value=os.path.dirname(self.rs.__file__)), \
+                mock.patch.object(api.os.path, "isfile", return_value=True), \
                 mock.patch.object(api.os, "geteuid", return_value=1000), \
-                mock.patch.object(api.subprocess, "run", side_effect=RuntimeError("stop")) as run:
-            with self.assertRaises(RuntimeError):
+                mock.patch.object(api.subprocess, "run", side_effect=Stop) as run:
+            with self.assertRaises(Stop):
                 api.snapshot("t")
         cmd = run.call_args.args[0]
         self.assertNotIn("pkexec", cmd)
