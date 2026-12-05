@@ -137,10 +137,9 @@ CAMPAIGN = [
     (9, [("screen", True)]), (10, [("screen", True)]), (11, [("screen", True)]), (12, [("boot", False)]),
     (13, [("screen", True)]), (14, [("screen", True)]), (15, [("screen", False)]),
     (16, [("screen", True), ("tm5", False)]), (17, [("tm5", False)]), (18, [("tm5", False)]), (19, [("tm5", False)]),
-    (20, [("tm5", True), ("signoff", True)]), (21, [("tm5", False)]), (22, [("tm5", True)]), (23, [("tm5", True)]),
+    (20, [("tm5", True), ("signoff", True)]),
 ]
-CAMPAIGN_GROUPS = [(1, 4, "Frequency"), (5, 12, "Secondary timings"), (13, 19, "Tighter primaries"),
-                   (20, 23, "Sign-off and after")]
+CAMPAIGN_GROUPS = [(1, 4, "Frequency"), (5, 12, "Secondary timings"), (13, 20, "Primary timings")]
 LANES = [("signoff", "Sign-off", "the full suite, 7 h"), ("tm5", "TestMem5", "anta777 Extreme1, 3 cycles"),
          ("screen", "Stress screen", "stressapptest, 25 to 90 min"), ("boot", "Boot", "POST and memory training")]
 
@@ -148,7 +147,7 @@ LANES = [("signoff", "Sign-off", "the full suite, 7 h"), ("tm5", "TestMem5", "an
 def campaign(theme):
     """A RAM campaign: how far each step got, and its verdict there."""
     g = Svg(312, "A RAM campaign, step by step",
-            "Twenty-three single-variable steps. Each stem shows the deepest test the step reached, "
+            "Twenty single-variable steps, ending in the sign-off. Each stem shows the deepest test the step reached, "
             "and each mark the verdict of that test.", theme)
     left, right, floor = 196, W - 20, 232
     dx = (right - left) / len(CAMPAIGN)

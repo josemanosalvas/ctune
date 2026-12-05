@@ -18,11 +18,11 @@ ctune writes little test code of its own. Prime95, stressapptest, TestMem5, y-cr
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/figures/campaign-on-dark.svg">
-    <img alt="A RAM campaign of 23 steps. Each step is marked at the deepest test it reached, as passed or failed." src="docs/figures/campaign-on-light.svg" width="880">
+    <img alt="A RAM campaign of 20 steps that ends in a sign-off. Each step is marked at the deepest test it reached, as passed or failed." src="docs/figures/campaign-on-light.svg" width="880">
   </picture>
 </p>
 
-<p align="center"><sub>A DDR4 campaign on the reference machine: 23 steps, one variable each. Deeper tests catch what shallow ones pass. tRCD and tRP at 14 passed three 25 minute screens, then failed TestMem5 four times.</sub></p>
+<p align="center"><sub>A DDR4 campaign on the reference machine: 20 steps, one variable each, ending in the sign-off. Deeper tests catch what shallow ones pass. tRCD and tRP at 14 passed three 25 minute screens, then failed TestMem5 four times.</sub></p>
 
 ## How it works
 
