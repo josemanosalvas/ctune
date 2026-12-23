@@ -32,7 +32,8 @@ def _banner(st):
 
 
 def build():
-    ap = argparse.ArgumentParser(prog="ctune", description="Agent-assisted RAM, CPU and GPU tuning toolkit")
+    ap = argparse.ArgumentParser(prog="ctune",
+                                 description="Agent-driven RAM, CPU and GPU tuning for AMD Ryzen and NVIDIA on Linux")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("status", help="memory, CPU and GPU status, sensors, error counters, journal tail")
     sub.add_parser("sensors", help="VDIMM, VTT and VSOC, fans per header, temperatures")

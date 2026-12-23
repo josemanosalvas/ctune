@@ -1,4 +1,4 @@
-"""c'tune's mascot: Claude Code's Clawd crossed with C'Thun, as pixel sprites.
+"""ctune's mascot: Claude Code's Clawd crossed with C'Thun, as pixel sprites.
 
 Standard library only. ansi() draws a sprite in a truecolor terminal with half blocks;
 docs/brand/build.py exports the same sprites as SVG, PNG, GIF and ICO.

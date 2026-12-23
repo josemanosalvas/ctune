@@ -1,4 +1,4 @@
-"""Export c'tune's mascot (ctune/mascot.py) as SVG, PNG, GIF, ICO and a social preview.
+"""Export ctune's mascot (ctune/mascot.py) as SVG, PNG, GIF, ICO and a social preview.
 
 Run: python3 docs/brand/build.py   (needs Pillow; writes next to this file)
 """

@@ -14,7 +14,7 @@ from ctune.gpu import burn, nvml, q2rtx, unigine
 
 STATE = os.path.join(DATA, "gpu_state.json")
 HELPER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "apply.py")
-RUNTIME = "/usr/local/libexec/ctune/gpu-runtime-apply"   # `ctune gpu passwordless`: no password prompt
+RUNTIME = "/usr/local/libexec/ctune/gpu-runtime-apply"   # `ctune passwordless`: no password prompt
 MEMTEST = os.path.join(TOOLS, "memtest_vulkan", "memtest_vulkan")
 VKPEAK = os.path.join(TOOLS, "vkpeak", "vkpeak-20260527-linux", "vkpeak")
 
@@ -122,7 +122,7 @@ def _runtime(args):
         r = subprocess.run(["pkexec", RUNTIME, *args], capture_output=True, text=True, timeout=600)
     except subprocess.TimeoutExpired:
         raise RuntimeError("the root password prompt was not answered within 10 minutes; nothing was changed "
-                           "(is the polkit rule installed? `ctune gpu passwordless`)")
+                           "(is the polkit rule installed? `ctune passwordless`)")
     if r.returncode in (126, 127):
         raise RuntimeError("pkexec refused or the prompt was dismissed; nothing was changed")
     try:

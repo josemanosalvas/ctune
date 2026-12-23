@@ -1,7 +1,7 @@
 #!/usr/bin/python3 -IB
 """Apply or reset GPU settings at runtime, with no password prompt: ctune's passwordless path.
 
-`ctune gpu passwordless --install` copies this file, owned by root, to /usr/local/libexec/ctune/gpu-runtime-apply,
+`ctune passwordless` copies this file, owned by root, to /usr/local/libexec/ctune/gpu-runtime-apply,
 beside the gpu-boot-apply and nvidia_oc copies, and adds a polkit rule that lets one user run exactly that path
 through pkexec without a password (docs/design.md section 2).
 
