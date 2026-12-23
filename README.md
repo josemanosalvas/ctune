@@ -197,7 +197,7 @@ Other boards need their own decoder keys for the BIOS menus. ctune detects Zen 4
 - `ctune/mcp_server.py`: the MCP server, on the official MCP Python SDK. `bin/ctune-mcp` starts it.
 - `.claude/`: the skills and the campaign frame
 - `docs/`: [design notes](docs/design.md) and [research notes](docs/research/) with their sources
-- `tests/`: offline tests, run by CI on Python 3.11 to 3.13. In a virtual environment: `pip install --require-hashes -r requirements.txt -r requirements-mcp.txt`, then `python -B -m unittest discover -s tests`. Without the MCP SDK its tests skip.
+- `tests/`: offline tests, run by CI on Python 3.11 to 3.13. In a virtual environment: `pip install --require-hashes -r requirements.txt -r requirements-mcp.txt`, then `python -B -m unittest discover -s tests`. Without the MCP SDK its tests skip. CI also runs `ruff check .`, with ruff from `requirements-lint.txt`.
 - `data/` (ignored, or `$CTUNE_DATA`): snapshots, the journal and `this-machine.md`
 
 `python3 docs/figures/build.py` redraws the figures on this page, and `python3 docs/brand/build.py` the logo.
