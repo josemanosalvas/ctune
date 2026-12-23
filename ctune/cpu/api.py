@@ -50,20 +50,7 @@ WORKLOADS = sorted(mprime.MODES) + ["stress-ng"]
 NCORES = 8
 
 
-def _boot_id():
-    return _rd("/proc/sys/kernel/random/boot_id")
-
-
-def _now():
-    return time.strftime("%Y-%m-%dT%H:%M:%S%z")
-
-
-def _rd(p):
-    try:
-        with open(p) as f:
-            return f.read().strip()
-    except OSError:
-        return None
+_rd = stress._rd
 
 
 def _json(p):
@@ -75,7 +62,7 @@ def applied():
     """What ctune read and wrote through the SMU since this boot (probe, boot values, applied margins, history)."""
     try:
         s = _json(RUN_STATE if _passwordless() else STATE)
-        return s if s.get("boot_id") == _boot_id() else {}
+        return s if s.get("boot_id") == stress.boot_id() else {}
     except (OSError, ValueError):
         return {}
 

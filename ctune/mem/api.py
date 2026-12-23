@@ -1,23 +1,19 @@
-"""Single entry point used by both the CLI and the MCP server."""
+"""Memory API: snapshots, compare, verify, the re-entry checklist, BIOS search and live status."""
 import json
 import os
 import subprocess
 import sys
 
 from ctune.mem import platforms
+# aliased: this module has its own errors() and sensors()
 from ctune.core import errors as _errors
 from ctune.core import journal as _journal
 from ctune.core import sensors as _sensors
+from ctune.core import stress
+from ctune.core.paths import DATA
 
-from ctune.core.paths import DATA, REPO  # noqa: E402,F401
 SNAPS = os.path.join(DATA, "snapshots")
-
-
-def _rd(p):
-    try:
-        return open(p).read().strip()
-    except OSError:
-        return None
+_rd = stress._rd
 
 
 def _platform_dir():
