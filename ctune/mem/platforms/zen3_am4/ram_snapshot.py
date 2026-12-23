@@ -168,7 +168,8 @@ def dmi_dimms(text):
 # ---------------------------------------------------------------- VDIMM proxy and platform fingerprint
 def vtt_proxy(sensors_json):
     """IT8792E in1 = 'DDRVTT AB' on the B550 AORUS PRO (LibreHardwareMonitor SuperIOHardware.cs). VTT tracks
-    VDIMM/2 only while BIOS 'DRAM Termination (CH A/B)' is Auto. On the reference board VDIMM/VTT = 1.380/0.682 = 2.02."""
+    VDIMM/2 only while BIOS 'DRAM Termination (CH A/B)' is Auto. On the reference board VDIMM/VTT = 1.380/0.682 =
+    2.02."""
     try:
         chips = json.loads(sensors_json)
         v = next(c["in1"]["in1_input"] for k, c in chips.items() if k.startswith("it8792"))
@@ -212,7 +213,8 @@ def fingerprint():
 
 # ---------------------------------------------------------------- optional /dev/mem bits
 def bclk_mmio():
-    """FCH CGPLLConfig3 @0xFED80E10 (ZenStates-Core Mmio.cs). Only the raw value and the ZSC formula; the read may fail with EPERM."""
+    """FCH CGPLLConfig3 @0xFED80E10 (ZenStates-Core Mmio.cs). Only the raw value and the ZSC formula; the read may
+    fail with EPERM."""
     import mmap
     try:
         fd = os.open("/dev/mem", os.O_RDONLY | os.O_SYNC)
@@ -278,16 +280,18 @@ def render_md(s):
     L.append(f"- DMI configured DIMM voltage: {', '.join(dv) or '-'} (SPD nominal, not the real VDIMM)")
     vt = s.get("vtt_proxy")
     if vt:
-        L.append(f"- DDR VTT (IT8792E in1): {vt['in1_V']:.3f} V = {vt['adc_counts']} ADC counts, so VDIMM is about {vt['vdimm_est_V']:.2f} V "
-                 "(valid only if BIOS 'DRAM Termination' = Auto)")
-    L += ["", "## Modules", "", "| Locator | Size | Rank | Part | Serial | Speed / configured | Voltage |", "|---|---|---|---|---|---|---|"]
+        L.append(f"- DDR VTT (IT8792E in1): {vt['in1_V']:.3f} V = {vt['adc_counts']} ADC counts, "
+                 f"so VDIMM is about {vt['vdimm_est_V']:.2f} V (valid only if BIOS 'DRAM Termination' = Auto)")
+    L += ["", "## Modules", "", "| Locator | Size | Rank | Part | Serial | Speed / configured | Voltage |",
+          "|---|---|---|---|---|---|---|"]
     for d in s["dmi"]["dimms"]:
         L.append(f"| {d['Bank Locator']} {d['Locator']} | {d['Size']} | {d['Rank']} | {d['Part Number']} | "
                  f"{d['Serial Number']} | {d['Speed']} / {d['Configured Memory Speed']} | {d['Configured Voltage']} |")
     pop = []
     for ch in u:
         for dm in ch.get("dimms", []):
-            pop.append(f"{dm['slot_zsc_label']}: {'present, ' + str(dm.get('ranks')) + 'R' if dm['present'] else 'empty'}")
+            pop.append(
+                f"{dm['slot_zsc_label']}: {'present, ' + str(dm.get('ranks')) + 'R' if dm['present'] else 'empty'}")
     L += ["", f"UMC population: {'; '.join(pop)}", "", "## Timings (UMC0 = channel A, UMC1 = channel B)", ""]
     for row in TIMING_ROWS:
         L.append("| " + " | ".join(row) + " |")
@@ -299,7 +303,8 @@ def render_md(s):
             L.append("| " + " | ".join(f"B:{x}" for x in vb) + " |")
         L.append("")
     if s["umc"]["unstable"]:
-        L += [f"Registers that changed between two reads (expected only for status/counter regs): {s['umc']['unstable']}", ""]
+        L += [("Registers that changed between two reads (expected only for status/counter regs): "
+               f"{s['umc']['unstable']}"), ""]
     L += ["## BIOS-side parameters (AOD/APOB)", "", "```", s["aod_apob"].strip() or "-", "```", ""]
     L += [f"BCLK (FCH MMIO): {s['bclk']}", ""]
     if s.get("fingerprint"):
@@ -409,7 +414,8 @@ def main():
     for n in sorted(os.listdir("/sys/firmware/efi/efivars")):
         if re.match(EFIVAR_KEEP, n):
             try:
-                with open(os.path.join("/sys/firmware/efi/efivars", n), "rb") as src, open(os.path.join(ev, n), "wb") as dst:
+                with open(os.path.join("/sys/firmware/efi/efivars", n), "rb") as src, \
+                        open(os.path.join(ev, n), "wb") as dst:
                     dst.write(src.read())
             except OSError:
                 pass

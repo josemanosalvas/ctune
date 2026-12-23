@@ -10,8 +10,8 @@ import subprocess
 # frankcrawford/it87 'gigabyte-it87-amd.conf' (SIV 0x6008090B). Voltages without a divider only.
 BOARDS = {
     "B550 AORUS PRO": {
-        "volts": {("it8688", "in6"): "VDIMM", ("it8688", "in4"): "VSOC (VRM)", ("it8688", "in5"): "CPU VDDP (board rail)",
-                  ("it8792", "in1"): "DDR VTT (A/B)"},
+        "volts": {("it8688", "in6"): "VDIMM", ("it8688", "in4"): "VSOC (VRM)",
+                  ("it8688", "in5"): "CPU VDDP (board rail)", ("it8792", "in1"): "DDR VTT (A/B)"},
         "fans": {("it8688", "fan1"): "CPU_FAN", ("it8688", "fan2"): "SYS_FAN1", ("it8688", "fan3"): "SYS_FAN2",
                  ("it8688", "fan4"): "SYS_FAN3", ("it8688", "fan5"): "CPU_OPT", ("it8792", "fan1"): "SYS_FAN5_PUMP",
                  ("it8792", "fan2"): "SYS_FAN6_PUMP", ("it8792", "fan3"): "SYS_FAN4"},
@@ -49,7 +49,8 @@ def read():
             ch = os.path.basename(f).split("_")[0]
             n = ch[3:]
             label = bmap["fans"].get((chip, ch), f"{name}/{ch}")
-            out["fans"][label] = {"rpm": int(_rd(f) or 0), "pwm": _rd(f"{h}/pwm{n}"), "pwm_enable": _rd(f"{h}/pwm{n}_enable")}
+            out["fans"][label] = {"rpm": int(_rd(f) or 0), "pwm": _rd(f"{h}/pwm{n}"),
+                                  "pwm_enable": _rd(f"{h}/pwm{n}_enable")}
         if chip == "k10temp":
             t = _rd(f"{h}/temp1_input")
             if t:

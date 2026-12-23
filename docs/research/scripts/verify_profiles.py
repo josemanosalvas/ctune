@@ -30,8 +30,10 @@ for n in range(9):
         idx, ln = struct.unpack_from("<IH", raw, p)
         recs.append((idx, raw[p + 6:p + 6 + ln]))
         p += 6 + ln
-    print("Profile%d len=%d hdr magic=%#x plen=%d (len-0x38=%d) ver=%#x flag=%d csum=%#x sum8=%#x count=%d nrec=%d end_ok=%s tag=%r name=%r" % (
-        n, len(raw), h[0], h[1], len(raw) - 0x38, h[2], h[3], h[4], sum(raw[0x38:]) & 0xFF, h[5], len(recs), p == len(raw), tag, name))
+    print("Profile%d len=%d hdr magic=%#x plen=%d (len-0x38=%d) ver=%#x flag=%d csum=%#x sum8=%#x count=%d nrec=%d "
+          "end_ok=%s tag=%r name=%r" % (
+              n, len(raw), h[0], h[1], len(raw) - 0x38, h[2], h[3], h[4], sum(raw[0x38:]) & 0xFF, h[5], len(recs),
+              p == len(raw), tag, name))
     bysize = {646: "Setup", 1553: "AmdSetup", 1020: "AOD_SETUP", 569: "GcSensorVarName"}
     print("   records:", [(i, len(b)) for i, b in recs])
     for i, b in recs:

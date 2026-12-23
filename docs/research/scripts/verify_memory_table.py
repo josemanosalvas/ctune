@@ -101,7 +101,8 @@ ITEMS = [
     ("CBS Fixed SOC Pstate", "AMD CBS", r"^Fixed SOC Pstate", None),
     ("AOD Curve Optimizer mode", "AMD Overclocking", r"^Curve Optimizer$", None),
 ] + [("CO core %d sign" % i, "AMD Overclocking", r"^Core %d Curve Optimizer Sign" % i, None) for i in range(8)] \
-  + [("CO core %d magnitude" % i, "AMD Overclocking", r"^Core %d Curve Optimizer Magnitude" % i, None) for i in range(8)]
+  + [("CO core %d magnitude" % i, "AMD Overclocking", r"^Core %d Curve Optimizer Magnitude" % i, None)
+     for i in range(8)]
 
 
 def main():

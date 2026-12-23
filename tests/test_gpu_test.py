@@ -200,7 +200,8 @@ class SharedGpu(unittest.TestCase):
 
     def test_gpu_test_refuses_beside_another_gpu_burn(self):
         from ctune.core import stress
-        with mock.patch.object(stress, "check_interrupted"), mock.patch.object(burn, "image_present", return_value=True), \
+        with mock.patch.object(stress, "check_interrupted"), \
+                mock.patch.object(burn, "image_present", return_value=True), \
                 mock.patch.object(burn, "busy", return_value="another gpu-burn container is running"), \
                 mock.patch.object(gpu, "_Sampler", side_effect=AssertionError("started")):
             with self.assertRaisesRegex(RuntimeError, "another gpu-burn"):

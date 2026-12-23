@@ -94,13 +94,16 @@ def verify(snap_dir):
         row("DRAM Voltage", f"code {v} = {lo:.2f}-{hi:.2f} V", st, f"{meas} V measured",
             None if meas is None else lo - 0.02 <= meas <= hi + 0.02)
     v, st = _bios(settings, "PBO Limits", "AMD Overclocking")
-    row("PBO limits", v, st, f"PPT {pm.get('PPT_limit_W')} W / TDC {pm.get('TDC_limit_A')} A / EDC {pm.get('EDC_limit_A')} A",
-        None if v != "Disable" else (pm.get("PPT_limit_W"), pm.get("TDC_limit_A"), pm.get("EDC_limit_A")) == (142.0, 95.0, 140.0))
+    row("PBO limits", v, st,
+        f"PPT {pm.get('PPT_limit_W')} W / TDC {pm.get('TDC_limit_A')} A / EDC {pm.get('EDC_limit_A')} A",
+        None if v != "Disable" else
+        (pm.get("PPT_limit_W"), pm.get("TDC_limit_A"), pm.get("EDC_limit_A")) == (142.0, 95.0, 140.0))
     v, st = _bios(settings, "ProcODT")
     row("ProcODT", v, st, "not readable live (needs the iomem=relaxed APOB capture)", None)
     v, st = _bios(settings, "Curve Optimizer", "AMD Overclocking")
     co = [f"{'-' if _bios(settings, f'Core {i} Curve Optimizer Sign', 'AMD Overclocking')[0] == 'Negative' else '+'}"
-          f"{_bios(settings, f'Core {i} Curve Optimizer Magnitude', 'AMD Overclocking', numeric=True)[0]}" for i in range(8)]
+          f"{_bios(settings, f'Core {i} Curve Optimizer Magnitude', 'AMD Overclocking', numeric=True)[0]}"
+          for i in range(8)]
     row("Curve Optimizer", f"{v}: " + " ".join(co), st, "not readable live (no reliable SMU getter)", None)
     return rows
 
@@ -127,7 +130,8 @@ def verify_md(snap_dir):
 
 
 def checklist_md(snap_dir):
-    """Every visible setting changed from its default, grouped by menu, Tweaker first. CBS memory items mirror Tweaker."""
+    """Every visible setting changed from its default, grouped by menu, Tweaker first. CBS memory items mirror
+    Tweaker."""
     _, settings = _load(snap_dir)
     groups = {}
     for e in settings:
@@ -135,7 +139,8 @@ def checklist_md(snap_dir):
             continue
         loc = (e.get("locations") or ["?"])[0]
         menu, _, prompt = loc.rpartition(" :: ")
-        if menu in ("Setup > Main", "Setup > BIOS", "AMD PBS Option") and prompt in ("System Language", "Boot Option #%d", "CPU Revision"):
+        if menu in ("Setup > Main", "Setup > BIOS", "AMD PBS Option") and \
+                prompt in ("System Language", "Boot Option #%d", "CPU Revision"):
             continue  # language / boot order / read-only revision: not tuning settings
         v = e.get("value_text") if e.get("value_text") is not None else e.get("value")
         d = e.get("default_text")
@@ -147,18 +152,21 @@ def checklist_md(snap_dir):
         g.append((name, v, d))
 
     def rank(menu):
-        order = ["Setup > M.I.T. > Advanced Frequency", "Setup > M.I.T. > Advanced Memory", "Setup > M.I.T. > Advanced Voltage",
-                 "AMD Overclocking", "AMD CBS > XFR", "Setup > M.I.T. > PC Health", "AMD PBS", "AMD CBS > FCH",
-                 "AMD CBS > Chipset", "AMD CBS > UMC"]
+        order = ["Setup > M.I.T. > Advanced Frequency", "Setup > M.I.T. > Advanced Memory",
+                 "Setup > M.I.T. > Advanced Voltage", "AMD Overclocking", "AMD CBS > XFR", "Setup > M.I.T. > PC Health",
+                 "AMD PBS", "AMD CBS > FCH", "AMD CBS > Chipset", "AMD CBS > UMC"]
         return next((i for i, p in enumerate(order) if menu.startswith(p)), len(order))
 
     out = [f"# Re-entry checklist from {os.path.basename(snap_dir)}", "",
            "Every visible BIOS setting that differs from its default. After the flash and \"Load Optimized Defaults\",",
-           "enter these and leave everything else on Auto/default. Enter memory settings in Tweaker (M.I.T.); the AMD CBS",
+           ("enter these and leave everything else on Auto/default. Enter memory settings in Tweaker (M.I.T.); "
+            "the AMD CBS"),
            "memory section at the end mirrors Tweaker, so only check it.", "",
            "Voltage codes: VCORE SOC 64 is about 1.1375 V, DRAM Voltage 55 is about 1.53-1.55 V (measured 1.536 V).",
-           "SYS_FAN4 (RAM fans) curve: Manual, CPU temperature input, flat 51 % (start PWM 130/255 from 20 C up to about 93 C,",
-           "100 % at 100 C), SYS_FAN4 Stop disabled. The curve points are not BIOS questions, so set them in the Smart Fan 5 graph.", ""]
+           ("SYS_FAN4 (RAM fans) curve: Manual, CPU temperature input, flat 51 % (start PWM 130/255 from 20 C up to "
+            "about 93 C,"),
+           ("100 % at 100 C), SYS_FAN4 Stop disabled. The curve points are not BIOS questions, so set them in the "
+            "Smart Fan 5 graph."), ""]
     for menu in sorted(groups, key=lambda m: (rank(m), m)):
         mirror = " (mirror of Tweaker, check only)" if menu.startswith("AMD CBS > UMC") else ""
         out += [f"## {menu}{mirror}", "", "| Setting | Value | Default |", "|---|---|---|"]

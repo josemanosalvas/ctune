@@ -87,7 +87,8 @@ class FindRow(unittest.TestCase):
         r, why = dec.find_row(res, "AOD_SETUP", dec.AOD, "VDDP Voltage Control")
         self.assertIsNone(r)
         self.assertIn("ambiguous", why)
-        self.assertEqual(dec.find_row(res, "AOD_SETUP", dec.AOD, "VDDP Voltage Control", op="NUMERIC")[0]["offset"], 185)
+        self.assertEqual(dec.find_row(res, "AOD_SETUP", dec.AOD, "VDDP Voltage Control", op="NUMERIC")[0]["offset"],
+                         185)
         self.assertEqual(dec.find_row(res, "AOD_SETUP", dec.AOD, "VDDP Voltage Control", width=1)[0]["offset"], 184)
 
     def test_prefers_the_visible_instance_of_one_storage(self):

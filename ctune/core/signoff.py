@@ -142,8 +142,8 @@ def run(phases=None, minutes=None, keep_going=False, note="", mb=None):
     mins = {**MINUTES, **(minutes or {})}
     stress.check_interrupted()
     settings = _settings()
-    res = {"test": "signoff", "mb_cap": mb, "phases": phases, "minutes": {p: mins[p] for p in phases}, "settings": settings,
-           "started": stress.now(), "results": {}}
+    res = {"test": "signoff", "mb_cap": mb, "phases": phases, "minutes": {p: mins[p] for p in phases},
+           "settings": settings, "started": stress.now(), "results": {}}
     t0 = time.time()
 
     def finish(stopped_in=None):

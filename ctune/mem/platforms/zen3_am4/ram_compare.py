@@ -54,7 +54,8 @@ def main(old_dir, new_dir):
 
     L += ["## Platform", "", "| Item | Old | New |", "|---|---|---|"]
     for k in ("bios_version", "bios_date", "smu_fw", "microcode", "kernel", "ryzen_smu_drv"):
-        L.append(f"| {k} | {a['meta'].get(k)} | {b['meta'].get(k)} |" + (" " if a['meta'].get(k) == b['meta'].get(k) else " **changed**"))
+        L.append(f"| {k} | {a['meta'].get(k)} | {b['meta'].get(k)} |" +
+                 (" " if a['meta'].get(k) == b['meta'].get(k) else " **changed**"))
     L.append(f"| pm_table version | {a['pm_table']['version']} | {b['pm_table']['version']} |")
 
     L += ["", "## Memory timings / modes (decoded)", ""]
@@ -101,7 +102,8 @@ def main(old_dir, new_dir):
 
     L += ["", "## Platform fingerprint (non-memory BIOS settings)", ""]
     fa, fb = a.get("fingerprint") or {}, b.get("fingerprint") or {}
-    fd = [f"| {k} | {fa.get(k)} | {fb.get(k)} |" for k in sorted(set(fa) | set(fb)) if not k.startswith("_") and fa.get(k) != fb.get(k)]
+    fd = [f"| {k} | {fa.get(k)} | {fb.get(k)} |" for k in sorted(set(fa) | set(fb))
+          if not k.startswith("_") and fa.get(k) != fb.get(k)]
     L += (["| Item | Old | New |", "|---|---|---|"] + fd) if fd else ["No differences."]
 
     L += ["", "## DIMMs (DMI)", ""]
@@ -116,7 +118,8 @@ def main(old_dir, new_dir):
     L += ["", "## BIOS setup settings (decoded EFI variables, matched by menu path + prompt)", ""]
     ba, bb = bios_settings(old_dir), bios_settings(new_dir)
     if not ba or not bb:
-        L.append("Not available for both snapshots (needs decoded/bios_settings.json; run scripts/bios_settings_decode.py).")
+        L.append("Not available for both snapshots (needs decoded/bios_settings.json; run "
+                 "scripts/bios_settings_decode.py).")
     else:
         rows = []
         for k in sorted(set(ba) | set(bb)):
@@ -127,7 +130,8 @@ def main(old_dir, new_dir):
                 rows.append(f"| {k} | {x if x else '(not in old BIOS)'} | {y if y else '(not in new BIOS)'} |")
             else:
                 rows.append(f"| {k} | {x} | {y} |")
-        L.append(f"{len(rows)} differences. Settings the user re-enters should match; new/removed entries are menu changes.")
+        L.append(f"{len(rows)} differences. Settings the user re-enters should match; new/removed entries are menu "
+                 "changes.")
         L += ["", "| Setting | Old | New |", "|---|---|---|"] + rows if rows else []
 
     L += ["", "## BIOS-side parameters (AOD/APOB) diff", "", "```"]

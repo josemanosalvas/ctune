@@ -415,7 +415,8 @@ def _burn(mode, seconds, h, mark=None):
         try:
             if pauser:
                 pauser.start()
-            r = stress.run_loads([ld], seconds + 15, on_tick=lambda: _temp_guard(h))   # for gpu-burn's -stts and start-up
+            # the 15 s are for gpu-burn's -stts and start-up
+            r = stress.run_loads([ld], seconds + 15, on_tick=lambda: _temp_guard(h))
         finally:
             if pauser:
                 pauser.stop.set()

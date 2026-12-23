@@ -721,7 +721,8 @@ def main(argv):
             nq = sum(1 for q in fs.questions if q["op"] != "REF")
             print(f"formset {fs.guid} '{fs.title}': {len(fs.forms)} forms, {nq} questions")
             for vid, vs in sorted(fs.varstores.items()):
-                print(f"   varstore {vid:#06x} {vs['kind']:<10} {vs.get('name')!s:<24} {vs['guid']} size={vs.get('size')}")
+                print(f"   varstore {vid:#06x} {vs['kind']:<10} {vs.get('name')!s:<24} {vs['guid']} "
+                      f"size={vs.get('size')}")
     if a.grep:
         rx = re.compile(a.grep, re.I)
         for q in qs:

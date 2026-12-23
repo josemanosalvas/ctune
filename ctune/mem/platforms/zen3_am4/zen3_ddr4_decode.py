@@ -164,7 +164,8 @@ def decode_umc(regs, ch, pm_mclk_mhz=None, bclk_mhz=100.0):
 
     # tRFC: Ddr4Timings.cs:79-88
     t0, t1 = r(0x50260), r(0x50264)
-    out["tRFC_reg_dimm0"] = None if t0 is None else hex(t0)        # DIMM0/DIMM1 naming: CoreFreq amd_reg.h:2280-2283 only
+    # DIMM0/DIMM1 naming: CoreFreq amd_reg.h:2280-2283 only
+    out["tRFC_reg_dimm0"] = None if t0 is None else hex(t0)
     out["tRFC_reg_dimm1"] = None if t1 is None else hex(t1)
     if t0 is None or t1 is None:
         out["tRFC"] = out["tRFC2"] = out["tRFC4"] = None

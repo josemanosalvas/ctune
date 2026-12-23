@@ -50,7 +50,8 @@ def build():
     s.add_argument("--kind")
 
     m = sub.add_parser("mem", help="RAM / fabric").add_subparsers(dest="mcmd", required=True)
-    s = m.add_parser("snapshot", help="full snapshot of timings, clocks, voltages and BIOS settings (root through pkexec)")
+    s = m.add_parser("snapshot",
+                     help="full snapshot of timings, clocks, voltages and BIOS settings (root through pkexec)")
     s.add_argument("--label", default="")
     s.add_argument("--skip-devmem", action="store_true")
     m.add_parser("snapshots", help="list snapshots")
@@ -93,7 +94,8 @@ def build():
                                   "(all five), vkpeak; the defaults are gpu.test's")
     s.add_argument("kind", nargs="?", default=argparse.SUPPRESS, choices=list(gpu.KINDS))
     for flag, what in (("--burn-seconds", "gpu-burn FP32 (results checked)"),
-                       ("--fp64-seconds", "gpu-burn FP64 (at least 90 s): low power, expected to run at the locked clock"),
+                       ("--fp64-seconds",
+                        "gpu-burn FP64 (at least 90 s): low power, expected to run at the locked clock"),
                        ("--tc-seconds", "gpu-burn on the tensor cores"),
                        ("--transient-seconds", "gpu-burn FP32 frozen 1 s in every 10: load transients"),
                        ("--graphics-seconds", "Quake II RTX timedemo passes: RT cores; crashes and hangs only"),
@@ -114,9 +116,11 @@ def build():
                                      "them (root through pkexec)")
     s.add_argument("--dry-run", action="store_true", help="show the config or the reasons it is refused")
     s.add_argument("--reset-guard", action="store_true", help="clear a tripped crash-loop guard instead")
-    s = g.add_parser("unpersist", help="stop re-applying at boot (root through pkexec); settings applied now stay until reboot")
+    s = g.add_parser("unpersist", help="stop re-applying at boot (root through pkexec); settings applied now stay "
+                                       "until reboot")
     s.add_argument("--uninstall", action="store_true", help="also remove the units and /usr/local/libexec/ctune")
-    g.add_parser("persist-setup", help="build nvidia_oc for the boot unit (podman, pinned commit, about 1 GB download once)")
+    g.add_parser("persist-setup", help="build nvidia_oc for the boot unit (podman, pinned commit, about 1 GB "
+                                       "download once)")
     g.add_parser("persist-selftest", help="install the boot side and apply the current values through it once, a "
                                           "no-op (root through pkexec)")
     s = g.add_parser("xid", help="NVIDIA Xid errors from the kernel log")
@@ -124,11 +128,13 @@ def build():
 
     c = sub.add_parser("cpu", help="Curve Optimizer per core").add_subparsers(dest="ccmd", required=True)
     c.add_parser("status", help="margin per core (BIOS or ctune), clocks, voltage, temperature, core MCA errors")
-    c.add_parser("probe", help="read every core's margin through the SMU and compare it with the BIOS (root through pkexec)")
+    c.add_parser("probe", help="read every core's margin through the SMU and compare it with the BIOS (root through "
+                               "pkexec)")
     s = c.add_parser("apply", help="set one core's margin (root through pkexec); it lasts until reboot")
     s.add_argument("--core", type=int, required=True)
     s.add_argument("--margin", type=int, required=True, help="-30 to 30, at most 5 away from the current value")
-    s.add_argument("--dry-run", action="store_true", help="check the guardrails and print the mailbox word; send nothing")
+    s.add_argument("--dry-run", action="store_true",
+                   help="check the guardrails and print the mailbox word; send nothing")
     c.add_parser("reset", help="restore the boot (BIOS) margin of every core ctune changed (root through pkexec)")
     s = c.add_parser("test", help="mprime (Prime95) on one thread per core in turn, CoreCycler-style, with telemetry")
     s.add_argument("--cores", help="comma-separated core numbers (default all)")
@@ -140,8 +146,9 @@ def build():
     s.add_argument("--detach", action="store_true")
     s.add_argument("--note", default="")
 
-    s = sub.add_parser("passwordless", help="let GPU apply and reset, CPU probe, apply and reset, and RAM snapshots run without a "
-                                            "password, through root-owned helpers and a polkit rule for this user (one prompt)")
+    s = sub.add_parser("passwordless", help="let GPU apply and reset, CPU probe, apply and reset, and RAM snapshots "
+                                            "run without a password, through root-owned helpers and a polkit rule "
+                                            "for this user (one prompt)")
     s.add_argument("--remove", action="store_true")
     sub.add_parser("mcp-setup", help="create the MCP server's virtual environment with the official MCP Python SDK "
                                      "(versions and SHA256 pinned, about 60 MB on disk)")

@@ -186,7 +186,8 @@ def reset_guard():
 def unpersist(uninstall=False):
     """Stop re-applying at boot. Settings applied now stay until reboot. Root: one password prompt."""
     out = _root(["--clear"] + (["--uninstall"] if uninstall else []))
-    journal.add(DATA, "applied", domain="gpu", text="GPU settings no longer persist" + (" (uninstalled)" if uninstall else ""))
+    journal.add(DATA, "applied", domain="gpu",
+                text="GPU settings no longer persist" + (" (uninstalled)" if uninstall else ""))
     return out
 
 

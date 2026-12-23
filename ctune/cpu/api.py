@@ -74,7 +74,8 @@ def decode_bios_co(settings, ncores=NCORES):
     for e in settings:
         for loc in e.get("locations") or []:
             if loc.startswith("AMD Overclocking Option > Curve Optimizer :: "):
-                val[loc.split(" :: ", 1)[1]] = e.get("value_text") if e.get("value_text") is not None else e.get("value")
+                val[loc.split(" :: ", 1)[1]] = (e.get("value_text") if e.get("value_text") is not None
+                                                else e.get("value"))
 
     def signed(prefix):
         mag, sign = val.get(f"{prefix} Curve Optimizer Magnitude"), val.get(f"{prefix} Curve Optimizer Sign")
@@ -197,7 +198,8 @@ def probe():
     check_interrupted()
     b = bios_co()
     if None in b["cores"]:
-        raise ValueError(f"the latest snapshot has no complete Curve Optimizer setting ({b['mode']}): take a mem snapshot")
+        raise ValueError(f"the latest snapshot has no complete Curve Optimizer setting ({b['mode']}): "
+                         "take a mem snapshot")
     out = _helper(["--probe", "--expect", ",".join(str(v) for v in b["cores"])])
     journal.add(DATA, "note", domain="cpu", text="cpu probe (SMU getter against BIOS)", ok=out["ok"],
                 probe=out.get("probe"), errors=out.get("errors"), bios_snapshot=b["snapshot"],

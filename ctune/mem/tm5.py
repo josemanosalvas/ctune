@@ -83,7 +83,7 @@ while kill -0 "$p" 2>/dev/null; do
   fi
   sleep 2
 done
-wait "$p"'''
+wait "$p"'''  # noqa: E501
 SHOT_WAIT_S = 20
 LIVE_S = 30                  # how often the helper refreshes the live screenshot
 RED = (255, 0, 0)            # TM5 paints a failed test's cell pure red; nothing else in its window uses it

@@ -29,7 +29,8 @@ def _settings():
 
 
 def _gpu_heat(seconds):
-    """(load, None) or (None, why the GPU heat load cannot run). It ends by itself 5 min after the phase if ctune dies."""
+    """(load, None) or (None, why the GPU heat load cannot run). It ends by itself 5 min after the phase if ctune
+    dies."""
     from ctune.gpu import api as gpu
     if not os.path.exists(gpu.MEMTEST):
         return None, f"{gpu.MEMTEST} is missing"
@@ -60,8 +61,8 @@ def ram_loads(seconds, mb, gpu_heat=True, disk=False, tester="stressapptest", cy
 
 def test(kind="screen", minutes=None, gpu_heat=True, note="", record=True, mb=None, cycles=None):
     """Run a RAM screen, fabric or TM5 test and record it in the journal. mb caps the RAM it takes (default: all free
-    RAM minus 1.5 GB). cycles overrides the TM5 profile's 3 cycles, for a quicker check that is not a full pass. Returns the verdict (green, red, or inconclusive for a TM5 run that could not run) with its
-    sources."""
+    RAM minus 1.5 GB). cycles overrides the TM5 profile's 3 cycles, for a quicker check that is not a full pass.
+    Returns the verdict (green, red, or inconclusive for a TM5 run that could not run) with its sources."""
     if kind not in DEFAULT_MINUTES:
         raise ValueError("kind is 'screen', 'fabric' or 'tm5'")
     if kind == "tm5" and tm5.unavailable():

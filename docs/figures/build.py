@@ -29,8 +29,8 @@ THEMES = {
 class Svg:
     def __init__(self, height, title, desc, theme):
         self.h, self.t, self.parts = height, THEMES[theme], []
-        self.head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {height}" width="{W}" height="{height}" '
-                     f'font-family="{FONT}" role="img"><title>{title}</title><desc>{desc}</desc>')
+        self.head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {height}" width="{W}" '
+                     f'height="{height}" font-family="{FONT}" role="img"><title>{title}</title><desc>{desc}</desc>')
 
     def add(self, s):
         self.parts.append(s)
@@ -46,7 +46,8 @@ class Svg:
 
     def rect(self, x, y, w, h, fill, r=0, stroke=None):
         edge = f' stroke="{self.t[stroke]}"' if stroke else ""
-        self.add(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="{self.t[fill]}"{edge}/>')
+        self.add(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" '
+                 f'fill="{self.t[fill]}"{edge}/>')
 
     def path(self, d, stroke=None, fill=None, width=1.5):
         paint = f'fill="{self.t[fill]}"' if fill else 'fill="none"'
@@ -82,8 +83,10 @@ class Svg:
         self.add(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{self.t["good" if ok else "bad"]}" '
                  f'stroke="{self.t["surface"]}" stroke-width="2"/>')
         k = r / 9
-        d = (f"M{x - 4 * k:.1f} {y + 0.5 * k:.1f}L{x - 1.2 * k:.1f} {y + 3.2 * k:.1f}L{x + 4 * k:.1f} {y - 3 * k:.1f}" if ok else
-             f"M{x - 3 * k:.1f} {y - 3 * k:.1f}L{x + 3 * k:.1f} {y + 3 * k:.1f}M{x + 3 * k:.1f} {y - 3 * k:.1f}L{x - 3 * k:.1f} {y + 3 * k:.1f}")
+        d = (f"M{x - 4 * k:.1f} {y + 0.5 * k:.1f}L{x - 1.2 * k:.1f} {y + 3.2 * k:.1f}L{x + 4 * k:.1f} {y - 3 * k:.1f}"
+             if ok else
+             f"M{x - 3 * k:.1f} {y - 3 * k:.1f}L{x + 3 * k:.1f} {y + 3 * k:.1f}"
+             f"M{x + 3 * k:.1f} {y - 3 * k:.1f}L{x - 3 * k:.1f} {y + 3 * k:.1f}")
         self.add(f'<path d="{d}" fill="none" stroke="#ffffff" stroke-width="{1.8 * k:.1f}" stroke-linecap="round" '
                  f'stroke-linejoin="round"/>')
 
@@ -190,12 +193,14 @@ GPU_SAVED = [("Power at full load", -9.9, "397 to 358 W"), ("Energy for the whol
 def gpu(theme):
     """Tuned against stock, as a change in percent."""
     g = Svg(330, "A tuned RTX 3080 Ti against stock",
-            "Performance falls by 0.5 to 3.1 percent while power, energy and fan speed fall by 10 to 13 percent.", theme)
+            "Performance falls by 0.5 to 3.1 percent while power, energy and fan speed fall by 10 to 13 percent.",
+            theme)
     x_zero, scale, x_detail = 560, 290 / 15, 584
     row, bar = 27, 14
     y = 22
     bottoms = []
-    for title, rows, fill in (("Performance given up", GPU_COST, "neutral"), ("Power and noise saved", GPU_SAVED, "gpu")):
+    for title, rows, fill in (("Performance given up", GPU_COST, "neutral"),
+                              ("Power and noise saved", GPU_SAVED, "gpu")):
         g.text(20, y, title, 12.5, "ink", weight=600)
         y += 12
         for label, pct, detail in rows:
@@ -228,8 +233,8 @@ BENCH_SERIES = [("neutral", "stock", "Stock, DDR4-2133"), ("mem", "RAM", "RAM tu
 def bench(theme):
     """Three benchmarks, three configurations each."""
     g = Svg(292, "CPU benchmarks: stock, RAM tuned, RAM and Curve Optimizer",
-            "7-Zip multithreaded gains 15 percent, single-threaded 6 percent, and y-cruncher finishes 21 percent sooner.",
-            theme)
+            "7-Zip multithreaded gains 15 percent, single-threaded 6 percent, and y-cruncher finishes 21 percent "
+            "sooner.", theme)
     x = 20
     for fill, _, label in BENCH_SERIES:
         g.swatch(x, 20, fill, label)
@@ -247,16 +252,17 @@ def bench(theme):
             g.text(bx + bw / 2, top - 7, fmt.format(v), 11.5, "ink", "middle", 600)
             if i:
                 change = (v / values[0] - 1) * 100
-                g.text(bx + bw / 2, top - 21, f"{'+' if change > 0 else '−'}{abs(change):.1f} %", 10.5, "muted", "middle")
+                g.text(bx + bw / 2, top - 21, f"{'+' if change > 0 else '−'}{abs(change):.1f} %", 10.5, "muted",
+                       "middle")
             g.text(bx + bw / 2, base + 16, short, 10.5, "muted", "middle")
     return g.render()
 
 
 # (minutes, colour, name, what runs)
 SIGNOFF = [(60, "mem", "RAM stress", "stressapptest"), (90, "mem", "TestMem5", "anta777 Extreme1, 3 cycles"),
-           (45, "cpu", "y-cruncher", "all cores"), (50, "cpu", "Per core", "mprime SSE"), (25, "cpu", "Per core", "AVX2"),
-           (89, "gpu", "GPU screen", "compute, ray tracing, raster"), (30, "all", "Combined", "all loads"),
-           (30, "neutral", "Idle", "soak")]
+           (45, "cpu", "y-cruncher", "all cores"), (50, "cpu", "Per core", "mprime SSE"),
+           (25, "cpu", "Per core", "AVX2"), (89, "gpu", "GPU screen", "compute, ray tracing, raster"),
+           (30, "all", "Combined", "all loads"), (30, "neutral", "Idle", "soak")]
 SIGNOFF_LEGEND = [("mem", "RAM"), ("cpu", "CPU"), ("gpu", "GPU"), ("all", "RAM, GPU and NVMe at once"),
                   ("neutral", "Nothing running")]
 
@@ -264,8 +270,8 @@ SIGNOFF_LEGEND = [("mem", "RAM"), ("cpu", "CPU"), ("gpu", "GPU"), ("all", "RAM, 
 def signoff(theme):
     """The sign-off suite as one bar, split by phase."""
     g = Svg(150, "The sign-off suite",
-            "Eight phases over seven hours: two for RAM, three for the CPU, one for the GPU, a combined load and an idle soak.",
-            theme)
+            "Eight phases over seven hours: two for RAM, three for the CPU, one for the GPU, a combined load and an "
+            "idle soak.", theme)
     x = 20
     for fill, label in SIGNOFF_LEGEND:
         g.swatch(x, 18, fill, label)
@@ -277,7 +283,8 @@ def signoff(theme):
     for minutes, fill, name, what in SIGNOFF:
         w = minutes * per_min
         g.rect(x, top, w, h, fill, r=4)
-        g.add(f'<text x="{x + 8:.1f}" y="{top + 18.5}" font-size="11" font-weight="600" fill="#ffffff">{minutes} min</text>')
+        g.add(f'<text x="{x + 8:.1f}" y="{top + 18.5}" font-size="11" font-weight="600" fill="#ffffff">'
+              f'{minutes} min</text>')
         g.text(x + 1, top + h + 17, name, 11.5, "ink", weight=600)
         g.text(x + 1, top + h + 31, what, 10.5, "muted")
         x += w + gap

@@ -458,7 +458,8 @@ def mr_tccdl(mr6):
 
 
 def decode_mrs(w, vddq_mv=None):
-    """Decode MR0 to MR6 into (dict, text lines). Bit positions: coreboot ddr4.c L338-493 (MRS encoders), JESD79-4 3.5."""
+    """Decode MR0 to MR6 into (dict, text lines). Bit positions: coreboot ddr4.c L338-493 (MRS encoders),
+    JESD79-4 3.5."""
     mr0, mr1, mr2, mr3, mr4, mr5, mr6 = w
     wr = mr_wr(mr0)
     vref_code, rng2 = mr6 & 0x3F, bool(mr6 & 0x40)
@@ -511,7 +512,8 @@ def decode_mrs(w, vddq_mv=None):
         f"MR4 {mr4:04X}: read preamble {d['read_preamble_tCK']} tCK, write preamble {d['write_preamble_tCK']} tCK, "
         f"CS-to-CMD latency {d['CS_to_CMD_latency']}, read preamble training {d['read_preamble_training']}, "
         f"self-refresh abort {d['self_refresh_abort']}, max power-down {d['max_powerdown']}, TCR "
-        f"{d['temp_controlled_refresh']}, Vref monitor {d['internal_vref_monitor']}, sPPR {d['sPPR']}, hPPR {d['hPPR']}",
+        f"{d['temp_controlled_refresh']}, Vref monitor {d['internal_vref_monitor']}, sPPR {d['sPPR']}, "
+        f"hPPR {d['hPPR']}",
         f"MR5 {mr5:04X}: RttPark {d['RttPark']}, CA parity latency {d['CA_parity_latency']}, ODT input buffer in "
         f"power-down {d['ODT_buffer_in_powerdown']}, DM {d['data_mask']}, write DBI {d['write_DBI']}, "
         f"read DBI {d['read_DBI']}",
@@ -579,8 +581,10 @@ def timing_blocks(t, eoff, esize, memclk_hint=None):
         if alt:
             b["notes"].append("other MEMCLK candidates before the clock bytes: " +
                               ", ".join(f"{U(t, eoff + p, 2)} @+0x{p:X}" for p in alt))
-            if memclk_hint and abs(clk - memclk_hint) > 1 and any(abs(U(t, eoff + p, 2) - memclk_hint) <= 1 for p in alt):
-                b["notes"].append(f"MEMCLK {clk} is probably a misparse: MEM 1/2 MemClkFreq {memclk_hint} is a candidate")
+            if memclk_hint and abs(clk - memclk_hint) > 1 and \
+                    any(abs(U(t, eoff + p, 2) - memclk_hint) <= 1 for p in alt):
+                b["notes"].append(f"MEMCLK {clk} is probably a misparse: MEM 1/2 MemClkFreq {memclk_hint} is a "
+                                  "candidate")
         cl, cwl, wr, ccdl = v[0], v[1], v[7], v[13]
         lo, hi = clocks + Z3["mr"][0], clocks + Z3["mr"][1]
         hits = find_mrs(t, lo, hi, end, cl, cwl, wr, ccdl)
@@ -701,7 +705,8 @@ def decode_spd(spd):
     d["bytes_used"] = (s[0] & 0xF) * 128 if 1 <= (s[0] & 0xF) <= 4 else 0
     mt = s[3] & 0xF
     d["module_type"] = {1: "RDIMM", 2: "UDIMM", 3: "SO-DIMM", 4: "LRDIMM", 5: "Mini-RDIMM", 6: "Mini-UDIMM",
-                        8: "72b-SO-RDIMM", 9: "72b-SO-UDIMM", 0xC: "16b-SO-DIMM", 0xD: "32b-SO-DIMM"}.get(mt, f"0x{mt:X}")
+                        8: "72b-SO-RDIMM", 9: "72b-SO-UDIMM", 0xC: "16b-SO-DIMM",
+                        0xD: "32b-SO-DIMM"}.get(mt, f"0x{mt:X}")
     die_mbit = {0: 256, 1: 512, 2: 1024, 3: 2048, 4: 4096, 5: 8192, 6: 16384, 7: 32768, 8: 12288,
                 9: 24576}.get(s[4] & 0xF, 0)  # ZSC L240-256
     d["die_density_Gb"] = die_mbit / 1024
@@ -737,8 +742,9 @@ def decode_spd(spd):
     d["jedec"] = j
     d["crc_base_ok"] = crc16(s[0:126]) == U(s, 126, 2)
     d["crc_module_ok"] = crc16(s[128:254]) == U(s, 254, 2)
-    # JEDEC raw card letters skip I O Q S X Z (i2c-tools 24553db eeprom/decode-dimms L1561-1586, "ABCDEFGHJKLMNPRTUVWY");
-    # two-letter cards (code >= 20) and the byte 130 bit 7 extension are printed as codes, not guessed
+    # JEDEC raw card letters skip I O Q S X Z (i2c-tools 24553db eeprom/decode-dimms L1561-1586,
+    # "ABCDEFGHJKLMNPRTUVWY"); two-letter cards (code >= 20) and the byte 130 bit 7 extension are printed as codes,
+    # not guessed
     card = s[130] & 0x1F
     rev = (s[130] >> 5) & 3
     rev += (s[128] >> 5) & 7 if rev == 3 else 0  # ZSC Ddr4SpdDecoder.cs L443-445
@@ -973,7 +979,8 @@ def dec_dmi(t, off, size):
 
 
 def dec_events(t, off, size):
-    """ZSC ApobEventLog.cs Decode L61-90; openSIL APOB_ERROR_LOG / EVENT_LOG_STRUCT L142-158 (Count u16, pad, 16-byte events)."""
+    """ZSC ApobEventLog.cs Decode L61-90; openSIL APOB_ERROR_LOG / EVENT_LOG_STRUCT L142-158 (Count u16, pad, 16-byte
+    events)."""
     data, n = off + HDR, size - HDR
     if n < 4:
         return None
@@ -1071,7 +1078,8 @@ def apob_details(args):
                       f"(DDR4-{b['data_rate']}){', active' if b['active'] else ''}, block +0x{b['entry_rel']:X}, "
                       f"clock bytes +0x{b['clocks_rel']:X}")
                 print("    ABL clocks: " + " ".join(f"{k} {x}" for k, x in c.items()) +
-                      f"; tRFC1/2/4 {b['tRFC_ns'][0]}/{b['tRFC_ns'][1]}/{b['tRFC_ns'][2]} ns  (? = placement tentative)")
+                      f"; tRFC1/2/4 {b['tRFC_ns'][0]}/{b['tRFC_ns'][1]}/{b['tRFC_ns'][2]} ns  "
+                      "(? = placement tentative)")
                 for n in b["notes"]:
                     print("    note: " + n)
                 if "mr_words" not in b:
@@ -1110,7 +1118,8 @@ def apob_details(args):
                 print(f"  records do not match the 532-byte DDR4 layout (MaxDimmsPerChannel {mdpc}, "
                       f"MaxChannelsPerSocket {mcps})")
             else:
-                print(f"  {len(recs)} present of {mdpc * mcps} records (MaxDimmsPerChannel {mdpc}, MaxChannelsPerSocket {mcps})")
+                print(f"  {len(recs)} present of {mdpc * mcps} records (MaxDimmsPerChannel {mdpc}, "
+                      f"MaxChannelsPerSocket {mcps})")
                 R["spd"] = print_spd_records(args, recs, "apob")
                 STATE["apob_spd"] = {r["slot"]: r["spd"] for r in recs}
     # ---- SMBIOS info
@@ -1118,12 +1127,13 @@ def apob_details(args):
     if not dmi:
         print("  no readable/decodable SMBIOS 8/8 entry")
     else:
-        print(f"  memory type {dmi['memory_type']}, ECC capable {dmi['ecc_capable']}, {len(dmi['physical'])} physical / "
-              f"{len(dmi['logical'])} logical records")
+        print(f"  memory type {dmi['memory_type']}, ECC capable {dmi['ecc_capable']}, "
+              f"{len(dmi['physical'])} physical / {len(dmi['logical'])} logical records")
         for p in dmi["physical"]:
             if p["present"]:
                 print(f"  {p['slot']} (socket {p['socket']}): SPD address 0x{p['spd_address']:02X}, handle "
-                      f"0x{p['handle']:04X}, configured speed {p['configured_speed']}, voltage {p['configured_voltage_mV']} mV")
+                      f"0x{p['handle']:04X}, configured speed {p['configured_speed']}, "
+                      f"voltage {p['configured_voltage_mV']} mV")
         for p in dmi["logical"]:
             if p["present"]:
                 print(f"  logical {p['slot']}: 0x{p['start_kb']:X}-0x{p['end_kb']:X} KB ({p['size_MB']} MB)"
@@ -1140,10 +1150,13 @@ def apob_details(args):
             if not bi:
                 print(f"  size {e[1]} does not fit the layout")
             else:
-                print(f"  ApcbActiveInstance {bi['ApcbActiveInstance']}, last full PMU training {bi['last_training'] or 'n/a'} "
-                      f"(raw 0x{bi['LastPmuTrainTime_raw']:08X}), DimmConfigurationUpdated {bi['DimmConfigurationUpdated']}, "
+                print(f"  ApcbActiveInstance {bi['ApcbActiveInstance']}, "
+                      f"last full PMU training {bi['last_training'] or 'n/a'} "
+                      f"(raw 0x{bi['LastPmuTrainTime_raw']:08X}), "
+                      f"DimmConfigurationUpdated {bi['DimmConfigurationUpdated']}, "
                       f"ApcbRecoveryFlag {bi['ApcbRecoveryFlag']}, ActionOnBistFailure {bi['ActionOnBistFailure']}, "
-                      f"WorkloadProfile {bi['WorkloadProfile']}, unknown " + " ".join(f"0x{x:08X}" for x in bi["unknown"]))
+                      f"WorkloadProfile {bi['WorkloadProfile']}, unknown " +
+                      " ".join(f"0x{x:08X}" for x in bi["unknown"]))
                 if bi["dimm_records_valid"]:
                     for x in bi["dimms"]:
                         if x["present"]:
@@ -1158,7 +1171,8 @@ def apob_details(args):
     for (g, ty), what in (((1, 22), "PMU training failure info (MEM 1/22)"), ((1, 18), "MBIST result info (MEM 1/18)")):
         e = apob_find(entries, g, ty)
         nz = nonzero(t[e[0] + HDR:e[0] + e[1]]) if e else None
-        print(f"  {what}: " + ("not present" if e is None else "no data (all zero)" if nz == 0 else f"{nz} non-zero bytes"))
+        print(f"  {what}: " +
+              ("not present" if e is None else "no data (all zero)" if nz == 0 else f"{nz} non-zero bytes"))
         R[f"nonzero_{g}_{ty}"] = nz
     e = apob_find(entries, 7, 6)
     if not e:
@@ -1262,10 +1276,11 @@ def read_span(addr, n):
     return bytes(out), refused, err
 
 
+# UEFI 2.10 7.2
 EFI_MEMTYPE = ["EfiReservedMemoryType", "EfiLoaderCode", "EfiLoaderData", "EfiBootServicesCode",
                "EfiBootServicesData", "EfiRuntimeServicesCode", "EfiRuntimeServicesData", "EfiConventionalMemory",
                "EfiUnusableMemory", "EfiACPIReclaimMemory", "EfiACPIMemoryNVS", "EfiMemoryMappedIO",
-               "EfiMemoryMappedIOPortSpace", "EfiPalCode", "EfiPersistentMemory", "EfiUnacceptedMemoryType"]  # UEFI 2.10 7.2
+               "EfiMemoryMappedIOPortSpace", "EfiPalCode", "EfiPersistentMemory", "EfiUnacceptedMemoryType"]
 
 
 def pool_size(addr, rng):

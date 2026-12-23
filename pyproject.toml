@@ -10,5 +10,8 @@ line-length = 120
 
 [tool.ruff.lint]
 select = ["E", "F", "RUF100"]
-# not followed in this code: long lines, statements joined by semicolons, named lambdas, the name l
-ignore = ["E501", "E702", "E731", "E741"]
+# not followed in this code: statements joined by semicolons, named lambdas, the name l
+ignore = ["E702", "E731", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]  # the tests quote tool output at its own width

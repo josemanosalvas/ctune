@@ -1,7 +1,8 @@
 """Unigine Superposition and Heaven: the raster loads. Quake II RTX traces even its primary rays, so it barely touches
 the ROPs; these two rasterise every frame through OpenGL 4.5 (Superposition: heavy shading, screen-space GI,
 post-processing; Heaven: extreme tessellation and 8x MSAA). Neither checks what it renders, so a pass only means it
-did not crash or hang; Xid errors and the kernel log remain the main signal. Sources: docs/research/gpu-graphics-loads.md.
+did not crash or hang; Xid errors and the kernel log remain the main signal. Sources:
+docs/research/gpu-graphics-loads.md.
 
 - The free Basic editions, unpacked in the gitignored tools/ and never redistributed (personal use, EULA section 2.1).
   Basic sells no command line, so ctune starts the engine binary with the arguments Phoronix Test Suite uses.

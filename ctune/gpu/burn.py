@@ -55,7 +55,8 @@ def setup():
     subprocess.run(["podman", "rmi", f"docker.io/nvidia/cuda:{CUDA}-devel-ubi9"], capture_output=True)
     subprocess.run(["podman", "image", "prune", "-f"], capture_output=True)
     digest = subprocess.run(["podman", "image", "inspect", "--format", "{{.Digest}}",
-                             f"docker.io/nvidia/cuda:{CUDA}-runtime-ubi9"], capture_output=True, text=True).stdout.strip()
+                             f"docker.io/nvidia/cuda:{CUDA}-runtime-ubi9"],
+                            capture_output=True, text=True).stdout.strip()
     with open(os.path.join(TOOLS, "gpu-burn", "VERSION"), "w") as f:
         f.write(f"gpu-burn {COMMIT} (github.com/wilicc/gpu-burn, BSD-2-Clause), compare tolerances patched to 0 "
                 f"(bitwise), image {IMAGE}, built with {os.path.relpath(CONTAINERFILE, REPO)} on "

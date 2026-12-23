@@ -26,5 +26,7 @@ for pl in v.walk_db(data):
                     q, n = struct.unpack_from("<HH", raw, 2)
                     extra = "qid=%d in %s" % (q, list(struct.unpack_from("<%dH" % n, raw, 6)))
                 if op == 0x09:
-                    extra = "opt %r val=%d fl=%x" % (pl["strings"].get(struct.unpack_from("<H", raw, 2)[0]), int.from_bytes(raw[6:], "little"), raw[4])
-                print("0x%07x d%-2d %s%-14s sc=%d %-40s %s" % (o_off, depth, "  " * depth, v.OPN.get(op, "0x%02x" % op), sc, raw.hex()[:40], extra))
+                    extra = "opt %r val=%d fl=%x" % (pl["strings"].get(struct.unpack_from("<H", raw, 2)[0]),
+                                                     int.from_bytes(raw[6:], "little"), raw[4])
+                print("0x%07x d%-2d %s%-14s sc=%d %-40s %s" % (
+                    o_off, depth, "  " * depth, v.OPN.get(op, "0x%02x" % op), sc, raw.hex()[:40], extra))
