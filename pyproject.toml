@@ -1,0 +1,14 @@
+[project]
+name = "ctune"
+version = "0.4.0"  # also VERSION in ctune/mcp_server.py
+description = "Agent-driven RAM, CPU and GPU tuning for AMD Ryzen + NVIDIA on Linux"
+requires-python = ">=3.11"
+license = "MIT"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "RUF100"]
+# not followed in this code: long lines, statements joined by semicolons, named lambdas, the name l
+ignore = ["E501", "E702", "E731", "E741"]

@@ -34,7 +34,7 @@ from ctune.gpu import persist as gpu_persist  # noqa: E402
 from ctune.mem import api as mem  # noqa: E402
 from ctune.mem import test as memtest  # noqa: E402
 
-VERSION = "0.4.0"
+VERSION = "0.4.0"  # also version in pyproject.toml
 INSTRUCTIONS = (
     "ctune tunes RAM, CPU and GPU on a Linux system with an AMD Ryzen CPU and an NVIDIA GPU. mem_* tools read the "
     "memory and fabric configuration: timings from the memory controller, SMU clocks and voltages, and every BIOS "
