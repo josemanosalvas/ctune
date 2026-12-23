@@ -89,7 +89,13 @@ A Ryzen 7 5800X3D on a Gigabyte B550 AORUS PRO with 4 × 8 GB of Samsung B-die a
 
 ## Getting started
 
-The `ctune` command needs Python 3.11 or later. Its one optional package, Pillow (`requirements.txt`), lets it stop TestMem5 at the first red cell in its window; without it ctune stops on TM5's log alone. The MCP server needs the official MCP Python SDK, which gets its own virtual environment. ctune also needs the `ryzen_smu` kernel module, the NVIDIA proprietary driver, podman and polkit. TestMem5 runs through umu-run with xdotool, and Quake II RTX runs inside gamescope. Bazzite ships all three.
+ctune needs:
+
+- Python 3.11 or later. Pillow (`requirements.txt`) is optional. With it ctune stops TestMem5 at the first red cell in its window; without it ctune stops on TM5's log alone.
+- The `ryzen_smu` kernel module, the NVIDIA proprietary driver, podman and polkit.
+- umu-run and xdotool for TestMem5, and gamescope for TestMem5 and the graphics loads. Bazzite ships these three.
+
+The MCP server uses the official MCP Python SDK. `bin/ctune mcp-setup` installs it into its own virtual environment.
 
 ```bash
 git clone https://github.com/josemanosalvas/ctune && cd ctune
@@ -102,14 +108,14 @@ The test tools live in `tools/`, which git ignores. ctune installs most of them 
 
 | Tool | What ctune uses it for | Install |
 |---|---|---|
-| [stressapptest](https://github.com/stressapptest/stressapptest) | RAM screen, fabric test, combined load | Build into `tools/stressapptest/` |
+| [stressapptest](https://github.com/stressapptest/stressapptest) | RAM screen, fabric test, combined load | Build v1.0.11 and put the binary at `tools/stressapptest/stressapptest`. |
 | [TestMem5](https://testmem.tz.ru) with anta777 Extreme1 | The deep RAM test, under Proton | `ctune mem tm5-setup` |
-| [y-cruncher](http://www.numberworld.org/y-cruncher/) | All-core stress in the sign-off | Static Linux release |
-| [mprime](https://www.mersenne.org/download/) (Prime95) | Per-core Curve Optimizer test | Download from mersenne.org |
+| [y-cruncher](http://www.numberworld.org/y-cruncher/) | All-core stress in the sign-off | Unpack the static Linux release so that `tools/y-cruncher/y-cruncher` exists. |
+| [mprime](https://www.mersenne.org/download/) (Prime95) | Per-core Curve Optimizer test | Unpack version 30.19 build 20 into `tools/mprime/`. |
 | [gpu-burn](https://github.com/wilicc/gpu-burn) | GPU compute with checked results | `ctune gpu burn-setup` |
 | [Quake II RTX](https://github.com/NVIDIA/Q2RTX) | Ray-tracing load | `ctune gpu q2rtx-setup` |
 | [Unigine](https://benchmark.unigine.com) Superposition and Heaven | Raster and tessellation loads | `ctune gpu unigine-setup` |
-| [memtest_vulkan](https://github.com/GpuZelenograd/memtest_vulkan) | VRAM test, and the heat load in RAM tests | GitHub release |
+| [memtest_vulkan](https://github.com/GpuZelenograd/memtest_vulkan) | VRAM test, and the heat load in RAM tests | Put the release binary at `tools/memtest_vulkan/memtest_vulkan`. |
 | [nvidia_oc](https://github.com/Dreaming-Codes/nvidia_oc) | Re-applies signed-off GPU settings at boot | `ctune gpu persist-setup` |
 | [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | The server the agent calls ctune through | `ctune mcp-setup` |
 
