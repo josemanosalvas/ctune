@@ -252,8 +252,14 @@ def _main(a):
             _out(gpu.xid_errors(a.since))
         elif a.gcmd in ("persist", "unpersist", "persist-setup", "persist-selftest"):
             from ctune.gpu import persist
-            _out({"persist": lambda: persist.reset_guard() if a.reset_guard else persist.persist(a.dry_run), "unpersist": lambda: persist.unpersist(a.uninstall),
-                  "persist-setup": persist.setup, "persist-selftest": persist.selftest}[a.gcmd]())
+            if a.gcmd == "persist":
+                _out(persist.reset_guard() if a.reset_guard else persist.persist(a.dry_run))
+            elif a.gcmd == "unpersist":
+                _out(persist.unpersist(a.uninstall))
+            elif a.gcmd == "persist-setup":
+                _out(persist.setup())
+            else:
+                _out(persist.selftest())
     elif a.cmd == "cpu":
         if a.ccmd == "status":
             _out(cpu.status())
