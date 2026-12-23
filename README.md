@@ -13,7 +13,7 @@
 
 ctune gives a coding agent the tools to overclock and undervolt a PC the careful way. The agent plans one change. ctune applies it or checks that you applied it, runs loads that verify their own results, and records the verdict in a journal. What comes out is the tuning a patient enthusiast does by hand over a few weekends, with a record of every step and the evidence behind it.
 
-ctune writes little test code of its own. Prime95, stressapptest, TestMem5, y-cruncher, gpu-burn and memtest_vulkan do the testing. ctune drives them, watches the hardware error counters while they run, and reads their verdicts.
+ctune does almost none of the stress testing itself. Prime95, stressapptest, TestMem5, y-cruncher, gpu-burn and memtest_vulkan do the testing. ctune drives them, watches the hardware error counters while they run, and reads their verdicts.
 
 <p align="center">
   <picture>
@@ -61,7 +61,7 @@ $ bin/ctune errors
 |---|---|---|---|---|
 | **RAM** | Timings, FCLK, voltages, termination | You, in the BIOS. ctune never writes memory settings. It takes a snapshot and diffs it against the last one. | stressapptest over the free RAM while the GPU heats the case (25 min), then TestMem5 with the anta777 Extreme1 profile | Saved in the BIOS |
 | **CPU** | The Curve Optimizer margin of one core | ctune, at runtime, through the SMU mailbox | Prime95 pinned to one core at a time, the way CoreCycler runs it, with the load paused for 1 s in every 10 | Until reboot. The final margins go in the BIOS. |
-| **GPU** | Core and memory clock offsets, a locked maximum clock (the undervolt), the power limit | ctune, at runtime, through NVML | gpu-burn with checked results, Quake II RTX, Unigine Superposition and Heaven, memtest_vulkan (44 min) | Until reboot. A signed-off setting can be re-applied at every boot. |
+| **GPU** | Core and memory clock offsets, a locked maximum clock (the undervolt), the power limit | ctune, at runtime, through NVML | The GPU screen, about 44 min: gpu-burn with checked results, Quake II RTX, Unigine Superposition and Heaven, memtest_vulkan | Until reboot. A signed-off setting can be re-applied at every boot. |
 
 A RAM snapshot is more than the timings. It holds the per-channel registers of the memory controller, the SMU clocks and voltages, and every BIOS setup option decoded by menu path from the EFI variables. `ctune mem compare` shows exactly what a trip through the BIOS changed.
 
