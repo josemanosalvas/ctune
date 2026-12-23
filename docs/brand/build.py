@@ -1,4 +1,4 @@
-"""Export ctune's mascot (ctune/mascot.py) as SVG, PNG, GIF, ICO and a social preview.
+"""Export the animated logo and the social preview from ctune's mascot (ctune/mascot.py).
 
 Run: python3 docs/brand/build.py   (needs Pillow; writes next to this file)
 """
@@ -47,20 +47,11 @@ def _svg_open(w, h, scale=16):
             f'width="{w * scale}" height="{h * scale}" shape-rendering="crispEdges">')
 
 
-def to_svg(s, path, pal=m.PAL):
-    style = [f"<style>{INK_CSS}</style>"] if None in pal.values() else []
-    path.write_text("\n".join([_svg_open(s.w, s.h), *style, *_rects(s.px, pal), "</svg>"]) + "\n")
-
-
 def to_image(s, scale=1, pal=m.PAL):
     img = Image.new("RGBA", (s.w, s.h), (0, 0, 0, 0))
     for (x, y), c in s.px.items():
         img.putpixel((x, y), _rgba(pal[c]))
     return img.resize((s.w * scale, s.h * scale), Image.NEAREST)
-
-
-def to_png(s, path, scale=16, pal=m.PAL):
-    to_image(s, scale, pal).save(path)
 
 
 def to_animated_svg(frames, path, pal=m.PAL):
@@ -97,26 +88,6 @@ def to_animated_svg(frames, path, pal=m.PAL):
     ]) + "\n")
 
 
-def to_gif(frames, path, scale=12, pal=m.PAL):
-    colors = sorted({pal[c] for s, _ in frames for c in s.px.values()})
-    flat = [0, 0, 0] + [v for col in colors for v in _rgba(col)[:3]]
-    index = {col: i + 1 for i, col in enumerate(colors)}
-    imgs = []
-    for s, _ in frames:
-        im = Image.new("P", (s.w, s.h), 0)
-        im.putpalette(flat)
-        for (x, y), c in s.px.items():
-            im.putpixel((x, y), index[pal[c]])
-        imgs.append(im.resize((s.w * scale, s.h * scale), Image.NEAREST))
-    imgs[0].save(path, save_all=True, append_images=imgs[1:], duration=[ms for _, ms in frames],
-                 loop=0, transparency=0, disposal=2)
-
-
-def to_ico(s, path, sizes=(16, 32, 48)):
-    imgs = [to_image(s, n // s.w) for n in sizes]
-    imgs[-1].save(path, format="ICO", sizes=[(n, n) for n in sizes], append_images=imgs[:-1])
-
-
 def social_preview(path, tagline=("RAM, CPU and GPU tuning,", "driven by an agent, on Linux")):
     """1280x640 card for GitHub: mascot, wordmark, tagline, centred as one group."""
     card = Image.new("RGBA", (1280, 640), _rgba(BG_DARK))
@@ -141,22 +112,8 @@ def social_preview(path, tagline=("RAM, CPU and GPU tuning,", "driven by an agen
 
 
 if __name__ == "__main__":
-    for name, s in (("mascot", m.mascot()), ("icon", m.icon())):
-        to_svg(s, OUT / f"{name}.svg")
-        to_png(s, OUT / f"{name}.png")
-    for name, s in (("wordmark", m.wordmark()), ("lockup", m.lockup())):
-        for tone, ink in INK.items():
-            pal = {**m.PAL, "i": ink}
-            to_svg(s, OUT / f"{name}-{tone}.svg", pal)
-            to_png(s, OUT / f"{name}-{tone}.png", pal=pal)
-    frames = m.mascot_frames()
-    to_animated_svg(frames, OUT / "mascot-animated.svg")
-    lockups = [(m.lockup(s), ms) for s, ms in frames]
+    lockups = [(m.lockup(s), ms) for s, ms in m.mascot_frames()]
     for tone, ink in INK.items():
         to_animated_svg(lockups, OUT / f"lockup-animated-{tone}.svg", {**m.PAL, "i": ink})
     to_animated_svg(lockups, OUT / "lockup-animated.svg", ADAPTIVE)
-    to_svg(m.lockup(), OUT / "lockup.svg", ADAPTIVE)
-    to_svg(m.wordmark(), OUT / "wordmark.svg", ADAPTIVE)
-    to_gif(frames, OUT / "mascot.gif")
-    to_ico(m.icon(), OUT / "favicon.ico")
     social_preview(OUT / "social-preview.png")
