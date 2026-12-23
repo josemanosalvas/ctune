@@ -12,7 +12,7 @@ Both are in ACPI NVS. When CONFIG_IO_STRICT_DEVMEM=y, /dev/mem refuses those pag
 booted with iomem=relaxed.
 Offline use: --ssdt FILE  --region-file FILE  --apob-file FILE  --pm-table FILE
 
-Further sections (printed after the PM table; the three sections above keep their output):
+After the PM table the script also prints:
   * more of the APOB, following irusanov/ZenStates-Core 869b7e8 Hardware/Apob/*.cs: the entry list, the DDR4
     channel timing blocks with MR0-MR6 (GEN 7/3), the DIMM SPD copies (MEM 1/17) with a DDR4 SPD and XMP 2.0
     decode, the SMBIOS memory info (8/8), the APCB boot info (1/16), the ABL event log and training status,
