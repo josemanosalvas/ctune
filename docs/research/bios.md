@@ -2,7 +2,7 @@
 
 This note covers the firmware of a board running F16b, the BIOS history, the AGESA strings inside each downloadable image, and the vendor and AMD sources. Every BIOS in the list has a source. Two points remain unverified: the AGESA version that first allowed Curve Optimizer on the 5800X3D, and any memory or FCLK regressions on later AGESA.
 
-**Reference board.** On a B550 AORUS PRO running F16b, `/sys/class/dmi/id` reports board_name "B550 AORUS PRO", bios_version F16b and bios_date 02/08/2023. gigabyte.com returns HTTP 403 (Akamai) to both WebFetch and curl, so the changelog text below comes from Wayback snapshots of https://www.gigabyte.com/Motherboard/B550-AORUS-PRO-rev-10/support (the snapshot date is in each `web.archive.org/web/<timestamp>/` URL).
+**Reference board.** On a B550 AORUS PRO running F16b, `/sys/class/dmi/id` reports board_name "B550 AORUS PRO", bios_version F16b and bios_date 02/08/2023. gigabyte.com blocks scripted downloads (HTTP 403), so the changelog text below comes from Wayback snapshots of https://www.gigabyte.com/Motherboard/B550-AORUS-PRO-rev-10/support (the snapshot date is in each `web.archive.org/web/<timestamp>/` URL).
 
 **Rev 1.1 / 1.2.** This board has no such revisions. Gigabyte lists only "B550 AORUS PRO (Rev. 1.0)", the page has no revision selector, and Wayback has no rev-11 or rev-12 pages. The boards below are separate boards with their own BIOS files, so never flash one board's file on another:
 - **B550 AORUS PRO AC (rev-1x):** files `mb_bios_b550-aorus-pro-ac_8arnr002_*` (web.archive.org/web/20260912163830/https://www.gigabyte.com/Motherboard/B550-AORUS-PRO-AC-rev-1x/support).

@@ -1,6 +1,6 @@
 # How ZenTimings reads the AM4 DDR4 "BIOS" memory parameters, and how to do it on Linux
 
-This research had no root access, which both the ACPI table files and `/dev/mem` need. The AML evidence comes from public dumps of a sibling board and a Zen3 laptop. The B550 AORUS PRO's identity, kernel restrictions and memory map come from files that need no root. ctune's implementation is `ctune/mem/platforms/zen3_am4/am4_bios_memcfg.py`.
+The ACPI table files and `/dev/mem` need root, so the AML evidence comes from public dumps of a sibling board and a Zen3 laptop. The B550 AORUS PRO's identity, kernel restrictions and memory map come from files that need no root. ctune's implementation is `ctune/mem/platforms/zen3_am4/am4_bios_memcfg.py`.
 
 ## 1. How ZenTimings gets each value (ZenTimings `7532394`, ZenStates-Core `869b7e8`)
 
@@ -18,7 +18,7 @@ This research had no root access, which both the ACPI table files and `/dev/mem`
 
 **VPP.** VPP is in the struct (offset 31) and in snapshot exports, but the DDR4 panel has no VPP row.
 
-**Correction on the SMU path.** `BiosMemController` never uses `GetDramBaseAddress` or `TransferTableToDram`. Only the PM-table code uses them:
+**The SMU path is not involved.** `BiosMemController` never uses `GetDramBaseAddress` or `TransferTableToDram`. Only the PM-table code uses them:
 - ZenStates-Core: Vermeer uses `Zen3Settings` (`Hardware/SMU.cs` L298), which inherits from `Zen2Settings`. `Zen2Settings.cs` L38-40 sets RSMU GetDramBaseAddress = `0x6`, GetTableVersion = `0x8`, TransferTableToDram = `0x5`. `GetDramAddress.cs` L39-48 sends the arguments {1,1}.
 - `ryzen_smu` uses the same messages: `smu.c` L665-688, L773-801, L875-911.
 

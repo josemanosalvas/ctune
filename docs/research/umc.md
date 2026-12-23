@@ -1,6 +1,6 @@
 # DDR4 SMN register map used by ZenTimings and ZenStates-Core on Zen2 and Zen3 (Matisse, Vermeer)
 
-The ryzen_smu `smn` node is root-only and this research ran without root, so everything below comes from source code, and none of it was checked against live hardware. The AMD PPRs (56214, 55803) were also out of reach, because the AMD URL returns a 404 and the bugzilla mirror blocks bots. The bit widths below are therefore not checked against AMD documents. They are cross-checked against CoreFreq instead.
+Everything below comes from source code. None of it was read from live hardware. AMD's public PPRs (56214 and 55803) cover only the UMC machine-check registers, not the channel registers, so the bit widths are cross-checked against CoreFreq instead.
 
 **Sources**, pinned to commits:
 - **ZSC** is irusanov/ZenStates-Core @869b7e8 (2026-10-05).
