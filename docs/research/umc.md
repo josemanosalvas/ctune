@@ -18,7 +18,7 @@ Everything below comes from source code. None of it was read from live hardware.
 - **Bit helpers.** `Utils.BitSlice(v,hi,lo)` computes `(v>>lo) & ((1<<(hi-lo+1))-1)` (ZSC `Utils.cs:64-73`). `GetBits(v,off,n)` computes `(v>>off) & mask(n)` (`Utils.cs:54-60`).
 
 ## Register table
-The addresses are absolute for UMC0. Add 0x100000 for UMC1. Bit ranges are the current DDR4 map in ZSC `Dictionaries/DDR4Dictionary.cs:26-174`, applied by `BaseDramTimings.Read()` (`BaseDramTimings.cs:224-242`). The "Old width" column gives the width before commit fc250cb (2026-09-28), which older ZenTimings builds use. Those are the builds with the hard-coded `ReadTimings` in `WPF-no-themes/MainWindow.xaml.cs`, last at ZT ca4c163. "CF" in a cell means CoreFreq shows the same field.
+The addresses are absolute for UMC0. Add 0x100000 for UMC1. Bit ranges are the current DDR4 map in ZSC `Dictionaries/DDR4Dictionary.cs:26-174`, applied by `BaseDramTimings.Read()` (`BaseDramTimings.cs:224-242`). The "Old width" column gives the width before commit fc250cb (2026-09-28), which older ZenTimings builds use. Those builds have a hard-coded `ReadTimings`: the themed `WPF/MainWindow.xaml.cs` last had it at ZT ca4c163, and `WPF-no-themes/MainWindow.xaml.cs` still has it. "CF" in a cell means CoreFreq shows the same field.
 
 | Item | SMN | Bits | Formula / notes | Old width |
 |---|---|---|---|---|
@@ -32,9 +32,9 @@ The addresses are absolute for UMC0. Add 0x100000 for UMC1. Bit ranges are the c
 | tCL / tRAS / tRCDRD / tRCDWR | 0x50204 | [5:0] / [14:8] / [21:16] / [29:24] | CF | |
 | tRC / tRP | 0x50208 | [7:0] / [21:16] | CF | |
 | tRRDS / tRRDL / tRTP | 0x5020C | [4:0] / [12:8] / [28:24] | CF | |
-| tFAW | 0x50210 | [6:0] | CF | [7:0] |
+| tFAW | 0x50210 | [6:0] | CF | [7:0] in the old ZSC dictionary; the old ZenTimings reader used [6:0] |
 | tCWL / tWTRS / tWTRL | 0x50214 | [5:0] / [12:8] / [22:16] | CF | |
-| tWR | 0x50218 | [6:0] | CF | [7:0] |
+| tWR | 0x50218 | [6:0] | CF | [7:0] in the old ZSC dictionary; the old ZenTimings reader used [6:0] |
 | tRCPAGE | 0x5021C | [31:20] | Read, but not shown on the DDR4 panel | |
 | tRDRDDD / SD / SC / SCL | 0x50220 | [3:0] / [11:8] / [19:16] / [27:24] | RDRDBan is [31:30]. CF | SCL was [29:24] |
 | tWRWRDD / SD / SC / SCL | 0x50224 | [3:0] / [11:8] / [19:16] / [29:24] | WRWRBan is [31:30]. CF | |
@@ -48,13 +48,13 @@ The addresses are absolute for UMC0. Add 0x100000 for UMC1. Bit ranges are the c
 | tRDDATAEN / tPHYWRL / tPHYRDL / tPHYWRD / PARINL | 0x50258 | [6:0] / [12:8] / [21:16] / [26:24] / [29:28] | CF | PHYWRL was [15:8], PHYRDL was [23:16] |
 | tRFC / tRFC2 / tRFC4 | 0x50260 and 0x50264 | [10:0] / [21:11] / [31:22] | Register selection is explained below (`Ddr4Timings.cs:79-88`) | same |
 | tWRMPR | 0x5028C | [29:24] | Read, but not on the DDR4 panel. CmdStgCnt is [21:11], RcvrWait is [10:0] | |
-| WRPRE / RDPRE | 0x502A4 | [10:8] / [2:0] | Shown as raw+1 (`BaseDramTimings.cs:334-352`). Not on the DDR4 panel | |
+| WRPRE / RDPRE | 0x502A4 | [10:8] / [2:0] | WRPRE is shown as raw+1. RDPRE is shown as raw+1 only when raw is below 2 (`BaseDramTimings.cs:336-351`). Not on the DDR4 panel | |
 | DdrMaxRate | 0x50DF0 | [7:0] | Bit 19 = MemChannel_Dis (CF `amd_reg.h:1969`) | |
 | DdrMaxRateEnf | 0x50DF4 | [7:0] | | |
 | BGS | 0x50050 and 0x50058 | full 32-bit | Disabled only if **both** read 0x87654321, otherwise Enabled (`BaseDramTimings.cs:207-222`). Same in RM `readinfo.c:180-182` and CF `amd_reg.h:1626-1648`. | |
 | BGS Alt | 0x500D0 and 0x500D4 | [10:4] | Enabled if either is non-zero (`BaseDramTimings.cs:221`). CF mask is 0x7F0 (`amd_reg.h:1673`) | |
 | UMC_CFG | 0x50100 | DimmEccEn [12], BurstCtrl [11:10], BurstLength [9:8] | Type bits are covered in the population section | |
-| VSOC (SVI2) | 0x5A00C | [23:16] VID | V = 1.55 − 0.00625 × VID. Same address on Matisse and Vermeer (ZSC `Common/Constants.cs:16-21`, `Cpu.cs:1450-1458`; ZT `WPF/Plugin/SVI2Plugin.cs:78-91`; `Utils.cs:109-112`) | |
+| VSOC (SVI2) | 0x5A00C | [23:16] VID | V = 1.55 − 0.00625 × VID. Same address on Matisse and Vermeer (ZSC `Common/Constants.cs:16-21`, `Cpu.cs:1430-1433` for Matisse and `1455-1459` for Vermeer; ZT `WPF/Plugin/SVI2Plugin.cs:78-91`; `Utils.cs:109-112`) | |
 
 **Displayed and read-only fields.** The DDR4 panel shows these rows (ZT `WPF/Controls/DDR4TimingsPanel.xaml:28-117`):
 - Speed, BGS, GDM, tCL, tRCDWR, tRCDRD, tRP, tRAS, tRC, tRRDS, tRRDL, tFAW, tWTRS, tWTRL, tWR
@@ -134,7 +134,7 @@ The value encodings are in ZSC `Dictionaries/EncodedValueDictionaries.cs` and `C
 
 ## Linux access notes
 - **Never write 8 bytes to `smn`.** ryzen_smu treats a 4-byte write as a read request, and an 8-byte write (the address and a value) as an SMN **write** (RS `drv.c:238-260`).
-- **Index and data pair.** ryzen_smu uses config registers 0xC4 and 0xC8 on the root complex (RS `smu.h:29-32`, `smu.c:88-104`). The kernel's own SMN access uses 0x60 and 0x64 (LX `amd_node.c:42-43`), so the kernel's SMN traffic does not touch ryzen_smu's index register.
+- **Index and data pair.** ryzen_smu uses config registers 0xC4 and 0xC8 on the root complex (RS `smu.h:29-32`, `smu.c:88-104`). The kernel's `amd_smn_read` and `amd_smn_write` use 0x60 and 0x64 (LX `amd_node.c:42-43`). Its HSMP path uses 0xC4 and 0xC8 (`amd_node.c:45-46`), the pair ryzen_smu uses, so the two can collide when the hsmp module is loaded.
 - **Concurrent users.** The read result in `smn` is a single global value, so two processes doing the write-then-read sequence at once can get each other's results.
 
 ## Python decode snippet
@@ -198,4 +198,4 @@ if __name__ == "__main__":
         for k, v in decode_channel(rd, ch, bclk).items(): print(f"UMC{ch} {k} = {v}")
 ```
 
-ctune's maintained decoder, corrected by [umc_xcheck.md](umc_xcheck.md), is `ctune/mem/platforms/zen3_am4/zen3_ddr4_decode.py`.
+[umc_xcheck.md](umc_xcheck.md) checks this map against six sources. ctune's maintained decoder is `ctune/mem/platforms/zen3_am4/zen3_ddr4_decode.py`.

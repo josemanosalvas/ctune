@@ -1,31 +1,26 @@
 # Cross-check of the DDR4 UMC register map
 
-This note checks every item in [umc.md](umc.md) against ZenStates-Core, ZenTimings, CoreFreq, ryzen_monitor, ryzen_smu and the Linux kernel, all cloned or fetched fresh. It confirms all the main bit ranges, offsets and formulas. Five details are wrong, and none of them is a timing bit range:
-- the "old width" attribution for tFAW and tWR
-- which ZenTimings file held the old hard-coded reader
-- how RDPRE is displayed
-- the claim that the kernel never uses ryzen_smu's index register
-- the line cited for the Vermeer voltage address
+This note checks every item in [umc.md](umc.md) against ZenStates-Core, ZenTimings, CoreFreq, ryzen_monitor, ryzen_smu and the Linux kernel, all cloned or fetched fresh. It confirms all the main bit ranges, offsets and formulas. Five details in the first draft of umc.md were wrong and are fixed there. None of them was a timing bit range.
 
 The bit widths still cannot be checked against AMD documents. Both public PPRs (56214 rev 3.05 for Vermeer and 55803 rev 0.91 for Rome, from the Wayback Machine) cover only the UMC machine-check registers, not the UMC channel registers. Nothing here was read from live hardware.
 
 Sources: ZenStates-Core (ZSC) @869b7e8, ZenTimings (ZT) @7532394, CoreFreq (CF) @20de51c, ryzen_monitor (RM) @7529c7c, ryzen_smu (RS) @d298366 (version 0.1.7), Linux (LX) master fetched 2026-10-24. "DDR4Dict" means `ZSC Dictionaries/DDR4Dictionary.cs`; "CF" means `CF x86_64/amd_reg.h` unless a file is named.
 
-## Wrong
+## Corrected in umc.md
 
-1. **Old tFAW / tWR width [7:0].** This width came only from the old ZSC dictionary (before fc250cb, for example at d08e0ac). The hard-coded ZenTimings reader always used [6:0], that is, `GetBits(x,0,7)`:
+1. **Old tFAW and tWR width.** [7:0] came only from the old ZSC dictionary (before fc250cb, for example at d08e0ac). The hard-coded ZenTimings reader always used [6:0], that is, `GetBits(x,0,7)`:
    - `ZT WPF-no-themes/MainWindow.xaml.cs:569,575`
    - `ZT WPF/MainWindow.xaml.cs` at ca4c163, lines 584 and 590
    
-   The other old widths are correct in both places: RDRDSCL [29:24], RDWR [13:8], STAG [26:16], PHYWRL [15:8], PHYRDL [23:16] (no-themes lines 582, 589, 599, 604-605).
-2. **"WPF-no-themes/MainWindow.xaml.cs, last at ca4c163".** The no-themes file still has `ReadTimings` at HEAD (lines 484-638). The themed `WPF/MainWindow.xaml.cs` is the file that last had it at ca4c163, and commit e3bdf6b (2025-09-20) removed it.
-3. **"RDPRE shown as raw+1".** ZenTimings shows RDPRE as raw+1 only when raw is below 2, and as raw otherwise (`BaseDramTimings.cs:342-351`). WRPRE is always raw+1 (`:336-340`), as stated.
-4. **"The kernel's SMN traffic doesn't touch ryzen_smu's index register".** This is incomplete:
+   The other old widths are the same in both places: RDRDSCL [29:24], RDWR [13:8], STAG [26:16], PHYWRL [15:8], PHYRDL [23:16] (no-themes lines 582, 589, 599, 604-605).
+2. **Where the hard-coded reader lives.** The no-themes file still has `ReadTimings` at HEAD (lines 484-638). The themed `WPF/MainWindow.xaml.cs` last had it at ca4c163, and commit e3bdf6b (2025-09-20) removed it.
+3. **How RDPRE is shown.** ZenTimings shows RDPRE as raw+1 only when raw is below 2, and as raw otherwise (`BaseDramTimings.cs:342-351`). WRPRE is always raw+1 (`:336-340`).
+4. **The kernel and ryzen_smu's index register.**
    - `LX amd_node.c:45-46,138-140` defines `HSMP_INDEX/DATA` as 0xC4/0xC8, the same pair ryzen_smu uses (`RS smu.h:31-32`).
    - The kernel's `amd_smn_hsmp_rdwr()` uses that pair under the kernel's own mutex, not ryzen_smu's.
-   - `amd_smn_read` and `amd_smn_write` do use 0x60 and 0x64 (`amd_node.c:42-43,121,134`).
+   - `amd_smn_read` and `amd_smn_write` use 0x60 and 0x64 (`amd_node.c:42-43,121,134`).
    - A collision needs the hsmp module loaded (check `lsmod`). It was not loaded on the 5800X3D system checked.
-5. **Line cite `Cpu.cs:1450-1458`.** Lines 1450-1451 are the APU case. The Vermeer case is 1455-1459 and Matisse is 1430-1433. Both give the SoC plane 0x5A00C (`Constants.cs:17,21`), so the address itself is correct.
+5. **The Vermeer voltage address.** In `Cpu.cs`, lines 1450-1451 are the APU case. The Vermeer case is 1455-1459 and Matisse is 1430-1433. Both give the SoC plane 0x5A00C (`Constants.cs:17,21`).
 
 ## Confirmed
 
