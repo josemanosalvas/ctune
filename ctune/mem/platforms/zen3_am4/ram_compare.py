@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Compare two ram_snapshot.py snapshots.  Usage: python3 -I ram_compare.py OLD_DIR NEW_DIR  (no root needed)"""
-import difflib, json, os, sys
+import difflib
+import json
+import os
+import sys
 
 TOL = {"_V": 0.006, "_MHz": 2.0, "_W": 1.0, "_A": 1.0, "_C": 1.0, "_GHz": 0.02}
 TELEMETRY = {"FCLK_eff_MHz", "VSOC_V", "SOC_current_A", "SOC_power_W", "VDDIO_MEM_power_W", "SOC_temp_C",
@@ -46,7 +49,7 @@ def tol(k):
 
 def main(old_dir, new_dir):
     a, b = load(old_dir), load(new_dir)
-    L = [f"# RAM snapshot diff", "", f"- OLD: {a['meta']['captured']} BIOS {a['meta']['bios_version']}, {old_dir}",
+    L = ["# RAM snapshot diff", "", f"- OLD: {a['meta']['captured']} BIOS {a['meta']['bios_version']}, {old_dir}",
          f"- NEW: {b['meta']['captured']} BIOS {b['meta']['bios_version']}, {new_dir}", ""]
 
     L += ["## Platform", "", "| Item | Old | New |", "|---|---|---|"]

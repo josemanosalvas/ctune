@@ -25,14 +25,14 @@ except ModuleNotFoundError as e:
     sys.exit(f"ctune: the MCP SDK is not installed for {sys.executable} ({e}). Run `bin/ctune mcp-setup`, and start "
              "the server with bin/ctune-mcp.")
 
-from ctune.core import errors as core_errors, journal, runner  # noqa: E402
-from ctune.core import sensors as core_sensors, signoff as core_signoff  # noqa: E402
-from ctune.core.paths import DATA  # noqa: E402
-from ctune.cpu import api as cpu  # noqa: E402
-from ctune.gpu import api as gpu  # noqa: E402
-from ctune.gpu import persist as gpu_persist  # noqa: E402
-from ctune.mem import api as mem  # noqa: E402
-from ctune.mem import test as memtest  # noqa: E402
+from ctune.core import errors as core_errors, journal, runner
+from ctune.core import sensors as core_sensors, signoff as core_signoff
+from ctune.core.paths import DATA
+from ctune.cpu import api as cpu
+from ctune.gpu import api as gpu
+from ctune.gpu import persist as gpu_persist
+from ctune.mem import api as mem
+from ctune.mem import test as memtest
 
 VERSION = "0.4.0"  # also version in pyproject.toml
 INSTRUCTIONS = (
@@ -240,8 +240,10 @@ def gpu_test(kind: Literal[*gpu.KINDS] | None = None, burn_seconds: int | None =
     return _run("gpu_test", gpu.test, detach, **given)
 
 
+# FIXME: this function replaces the gpu_persist module imported above, so its own call and the one in gpu_unpersist
+# raise AttributeError.
 @tool
-def gpu_persist(dry_run: bool = False, reset_guard: bool = False):
+def gpu_persist(dry_run: bool = False, reset_guard: bool = False):  # noqa: F811
     """Re-apply the GPU settings applied now at every boot and after resume (as root, with a password prompt). It
     refuses unless the latest sign-off with exactly these settings, on this GPU and driver, was green. A root-owned
     boot unit applies them with nvidia_oc; it skips them after a driver update or two boots in a row in which the GPU

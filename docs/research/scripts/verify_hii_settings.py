@@ -179,7 +179,6 @@ def main():
     lists = walk_db(data)
     allq = []
     stores_all = {}
-    report = {"package_lists": [], "questions": []}
     for li, pl in enumerate(lists):
         strs = pl["strings"]
         for (foff, fpkg) in pl["forms"]:
@@ -188,9 +187,6 @@ def main():
             fs_title = None
             cur_q = None
             form_title = None
-            # scope stack of enclosing conditions: each entry = list of raw expr ops
-            stack = []
-            cond_expr_pending = None
             i = 0
             while i < len(ops):
                 off, op, sc, depth, raw = ops[i]

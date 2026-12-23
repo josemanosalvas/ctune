@@ -14,7 +14,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))))
-from ctune.gpu import nvml  # noqa: E402
+from ctune.gpu import nvml
 
 CAP_CORE = (-300, 300)      # MHz, NVML units
 CAP_MEM = (-1000, 1500)     # MHz, NVML units (nvidia-settings shows double)

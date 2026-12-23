@@ -7,7 +7,6 @@ not only as a pass or fail result. The kernel polls corrected errors every `chec
 (300 s by default), so read again at least 5 minutes after a test before trusting a zero.
 """
 import glob
-import os
 import subprocess
 
 ROOT = "/sys/devices/system/machinecheck"

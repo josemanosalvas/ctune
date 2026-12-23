@@ -30,7 +30,6 @@ import json
 import os
 import re
 import struct
-import sys
 import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -441,8 +440,6 @@ def decode(args):
 
     # Gigabyte profiles
     profiles = []
-    big = {("Setup", "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9"), ("AmdSetup", "3a997502-647a-4c82-998e-52ef9486a247"),
-           ("AOD_SETUP", "5ed15dc0-edef-4161-9151-6014c4cc630c")}
     for (name, g), ev in sorted(efv.items()):
         if g != GIGABYTE_PROFILE_GUID or not name.startswith("Profile"):
             continue
@@ -550,7 +547,7 @@ def write_outputs(res, out_dir, focus_md, problems):
     disagree = [r for r in rows if r.get("ifr_vs_stddefaults_agree") is False]
     nd = sum(1 for s in res["settings"].values() if s.get("non_default"))
     A("## Summary\n")
-    A(f"- Formsets: " + "; ".join(f"'{fs.title}' ({fs.guid}, {len(fs.forms)} forms, {len(fs.questions)} questions)"
+    A("- Formsets: " + "; ".join(f"'{fs.title}' ({fs.guid}, {len(fs.forms)} forms, {len(fs.questions)} questions)"
                                   for fs in res["db"].formsets if fs.questions))
     A(f"- Question instances: {nq}; with storage: {nstore}; unique storage locations: {len(res['settings'])}; "
       f"non-default (against the IFR default): {nd}.")
@@ -584,7 +581,7 @@ def write_outputs(res, out_dir, focus_md, problems):
         A(f"| {v['name']} | {v['guid']} | {v['ifr_size']} | {v['efivar_size']} | {'OK' if v['size_match'] else ('no runtime variable' if v['efivar_size'] is None else ('variable-length (TSE placeholder)' if v.get('variable_length') else 'MISMATCH'))} | "
           f"{v['StdDefaults_size'] if v['in_StdDefaults'] else ''} |")
     nov = [v for v in res["vs_report"] if v["efivar_size"] is None and not v["in_StdDefaults"]]
-    A(f"\nVarstores without a readable runtime variable (boot-time-only / volatile; values unknown): "
+    A("\nVarstores without a readable runtime variable (boot-time-only / volatile; values unknown): "
       + ", ".join(sorted({str(v['name']) for v in nov})) + "\n")
     A(focus_md)
     # profiles

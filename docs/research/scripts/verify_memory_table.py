@@ -13,7 +13,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import verify_hii_settings as v  # noqa: E402
+import verify_hii_settings as v
 
 OUT = os.path.join(v.SNAP, "decoded", "verify_independent")
 

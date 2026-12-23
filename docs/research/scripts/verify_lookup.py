@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Lookup helper: python3 -I verify_lookup.py questions.json REGEX [formset-substr]
 Prints each matching ONE_OF/NUMERIC/CHECKBOX with the raw value read from the efivar file."""
-import json, re, sys, os
+import json
+import re
+import sys
+import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from verify_hii_settings import efivar
 q = json.load(open(sys.argv[1]))

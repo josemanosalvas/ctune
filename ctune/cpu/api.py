@@ -313,7 +313,7 @@ class _Sampler(threading.Thread):
             rows = [r[2] for r in self.rows if r[0] == core and r[1] == phase]
             if not rows:
                 continue
-            g = lambda k: [r[k][core] for r in rows]  # noqa: E731
+            g = lambda k: [r[k][core] for r in rows]
             out[phase] = {"samples": len(rows), "eff_ghz_avg": round(statistics.mean(g("core_eff_ghz")), 3),
                           "freq_ghz_max": round(max(g("core_freq_ghz")), 3),
                           "voltage_v_avg": round(statistics.mean(g("core_voltage_v")), 4),

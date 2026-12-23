@@ -15,8 +15,8 @@ TIMINGS = {
     "tWRWRSC": "tWRWRSC", "tWRWRSD": "tWRWRSD", "tWRWRDD": "tWRWRDD", "tWRWR_SCL": "tWRWRSCL", "tCKE": "tCKE",
 }
 # Gigabyte voltage codes: Auto/Normal occupy the low codes; ranges from the EasyTune GSAT table (inferred).
-VCORE_SOC_V = lambda code: (0.750 + (code - 2) * 0.00625, 0.750 + code * 0.00625)  # noqa: E731
-DRAM_V = lambda code: (1.000 + (code - 2) * 0.010, 1.000 + code * 0.010)  # noqa: E731
+VCORE_SOC_V = lambda code: (0.750 + (code - 2) * 0.00625, 0.750 + code * 0.00625)
+DRAM_V = lambda code: (1.000 + (code - 2) * 0.010, 1.000 + code * 0.010)
 
 
 def _load(snap_dir):

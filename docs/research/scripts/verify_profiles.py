@@ -2,7 +2,10 @@
 """Independent check of the Gigabyte ProfileN efivars (no public spec; the layout is re-derived from the bytes).
 Prints header fields, record table, and diffs of the Setup, AmdSetup and AOD_SETUP records against the live variables at
 memory-related offsets (the offsets and widths come from the verify_hii_settings question table JSON)."""
-import sys, os, struct, json
+import sys
+import os
+import struct
+import json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import verify_hii_settings as v
 G = "b05e6b5f-6ed8-4015-b5c5-b1049faf3e5b"

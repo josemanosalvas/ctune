@@ -13,7 +13,18 @@ Read-only. Sources:
   * SVI2 SoC telemetry (SMN 0x5A00C), dmidecode types 0, 2, 16 and 17, hwmon, and the AOD and APOB buffers (only if
     /dev/mem allows).
 """
-import argparse, base64, glob, importlib.util, json, os, re, statistics, struct, subprocess, sys, time
+import argparse
+import base64
+import glob
+import importlib.util
+import json
+import os
+import re
+import statistics
+import struct
+import subprocess
+import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SMN = "/sys/kernel/ryzen_smu_drv/smn"

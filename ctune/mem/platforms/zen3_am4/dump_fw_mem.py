@@ -9,7 +9,9 @@ Run as root:  python3 -I dump_fw_mem.py OUTDIR [--owner UID:GID]
  * A signature scan (APOB, AODT) of the Reserved range that holds those buffers.
 Read-only; reads page by page and skips pages the kernel refuses.
 """
-import os, struct, sys
+import os
+import struct
+import sys
 
 EFIVARS = "/sys/firmware/efi/efivars"
 

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Dump raw IFR ops of the form package that contains file offset OFF, in window [OFF-before, OFF+after].
 usage: python3 -I verify_dumpops.py OFF before after"""
-import sys, os, struct
+import sys
+import os
+import struct
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import verify_hii_settings as v
 data = open(v.HII, "rb").read()

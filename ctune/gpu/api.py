@@ -557,7 +557,7 @@ def test(kind="screen", burn_seconds=600, fp64_seconds=600, tc_seconds=120, tran
                 res["graphics"] = _graphics(graphics_seconds, h)
                 res["graphics"]["telemetry"] = _part_telemetry(sampler, "graphics", max_clock)
             # a red part ends the test; a part that could not run (no game) does not skip the next one
-            passed = lambda part: part["ok"] or part.get("unavailable")   # noqa: E731
+            passed = lambda part: part["ok"] or part.get("unavailable")
             graphics = res.get("graphics", {"ok": True})
             if raster_seconds and kind in ("screen", "raster") and res.get("core", {}).get("ok", True) and \
                     passed(graphics):

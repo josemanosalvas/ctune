@@ -215,7 +215,10 @@ def decode_all(regs, channels=(0, 1), pm_mclk_mhz=None, bclk_mhz=100.0):
 
 if __name__ == "__main__":
     # Live use (root): python3 -I zen3_ddr4_decode.py [pm_mclk_mhz] [bclk_mhz]
-    import os, struct, sys, json
+    import os
+    import struct
+    import sys
+    import json
 
     def read_all(addrs, path="/sys/kernel/ryzen_smu_drv/smn"):
         # Same sequence as ryzen_smu lib/libsmu.c:255-277. Exactly 4 bytes: 8 bytes is an SMN WRITE

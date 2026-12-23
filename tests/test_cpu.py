@@ -387,7 +387,7 @@ class CrashMarker(unittest.TestCase):
             self.assertTrue(os.path.exists(stress.MARKER))   # the inner run leaves the outer marker in place
             outer.update(phase="gpu")
             self.assertNotIn("sub", stress.marker_read())
-            with stress.run("gpu", "gpu-screen") as g:
+            with stress.run("gpu", "gpu-screen"):
                 with stress.run("x", "deep") as d:
                     d.update(phase="p1")
                     self.assertEqual(stress.marker_read()["sub"], "gpu-screen:start > deep:p1")

@@ -27,7 +27,14 @@ Every decoder checks bounds and runs inside its own guard: a bad buffer prints "
 of the snapshot continues. Extra options for offline tests: --devmem IMAGE (sparse file, offset = physical
 address), --efivars DIR, --memmap DIR, --acpi-dir DIR; --no-nvs-dump skips the NVS range dumps.
 """
-import argparse, glob, hashlib, json, os, struct, sys, time
+import argparse
+import glob
+import hashlib
+import json
+import os
+import struct
+import sys
+import time
 
 # ZenStates-Core Dictionaries/EncodedValueDictionaries.cs (DDR4 uses the APCB and BIOS table encoding)
 PROC_ODT = {0: "Hi-Z", 1: "480.0", 2: "240.0", 3: "160.0", 8: "120.0", 9: "96.0", 10: "80.0", 11: "68.6",
