@@ -578,7 +578,9 @@ def write_outputs(res, out_dir, focus_md, problems):
     for v in res["vs_report"]:
         if v["efivar_size"] is None and not v["in_StdDefaults"]:
             continue
-        A(f"| {v['name']} | {v['guid']} | {v['ifr_size']} | {v['efivar_size']} | {'OK' if v['size_match'] else ('no runtime variable' if v['efivar_size'] is None else ('variable-length (TSE placeholder)' if v.get('variable_length') else 'MISMATCH'))} | "
+        matched = ("OK" if v["size_match"] else "no runtime variable" if v["efivar_size"] is None
+                   else "variable-length (TSE placeholder)" if v.get("variable_length") else "MISMATCH")
+        A(f"| {v['name']} | {v['guid']} | {v['ifr_size']} | {v['efivar_size']} | {matched} | "
           f"{v['StdDefaults_size'] if v['in_StdDefaults'] else ''} |")
     nov = [v for v in res["vs_report"] if v["efivar_size"] is None and not v["in_StdDefaults"]]
     A("\nVarstores without a readable runtime variable (boot-time-only / volatile; values unknown): "
