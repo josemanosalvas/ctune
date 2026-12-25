@@ -70,7 +70,7 @@ def _ok(rc, out, stopped):
 
 class Loads(unittest.TestCase):
     def test_runs_and_stops(self):
-        r = stress.run_loads([stress.Load("sleeper", ["sleep", "60"], _ok)], 2, check_every=0.5)
+        r = stress.run_loads([stress.Load("sleeper", ["sleep", "60"], _ok)], 1, check_every=0.5)
         self.assertIsNone(r["early_exit"])
         self.assertTrue(r["loads"][0]["ok"])
         self.assertLess(r["seconds"], 40)
@@ -83,8 +83,8 @@ class Loads(unittest.TestCase):
         self.assertLess(r["seconds"], 40)
 
     def test_self_timed_load_finishes_on_its_own(self):
-        ld = stress.Load("timed", ["sleep", "3"], _ok, self_timed=True)
-        r = stress.run_loads([ld], 2, check_every=0.5)
+        ld = stress.Load("timed", ["sleep", "1"], _ok, self_timed=True)
+        r = stress.run_loads([ld], 0.5, check_every=0.5)
         self.assertIsNone(r["early_exit"])
         self.assertFalse(ld.stopped)
         self.assertTrue(r["loads"][0]["ok"])
@@ -95,7 +95,7 @@ class OptionalLoad(unittest.TestCase):
         def unavailable(rc, out, stopped):
             return {"ok": False, "unavailable": True, "errors": ["could not allocate"]}
         r = stress.run_loads([stress.Load("heat", ["false"], unavailable, optional=True),
-                              stress.Load("main", ["sleep", "60"], _ok)], 2, check_every=0.5)
+                              stress.Load("main", ["sleep", "60"], _ok)], 1, check_every=0.5)
         self.assertIsNone(r["early_exit"])
         heat = r["loads"][0]
         self.assertTrue(heat["ok"] and heat["skipped"])

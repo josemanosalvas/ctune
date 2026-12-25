@@ -39,7 +39,7 @@ FAKE = textwrap.dedent('''\
         import signal
         signal.signal(signal.SIGTERM, signal.SIG_IGN)   # a modal error dialog: SIGTERM does nothing
         time.sleep(600)
-    time.sleep(0.3)
+    time.sleep(0.1)
     sys.exit(0 if mode == "ok" else 1)
 ''') % LOG_OK
 

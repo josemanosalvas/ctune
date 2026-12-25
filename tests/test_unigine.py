@@ -63,7 +63,7 @@ FAKE = textwrap.dedent('''\
         time.sleep(600)
     elif mode == "silent":
         sys.exit(0)
-    time.sleep(0.3)
+    time.sleep(0.1)
 ''') % (HEAVEN_OUT, SUPERPOSITION_SCORE)
 
 
